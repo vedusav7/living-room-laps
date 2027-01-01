@@ -40,13 +40,23 @@ h1{margin:0;font-size:clamp(32px,6vw,46px);line-height:1;font-weight:700}h2{marg
 #hud{padding:calc(10px + var(--st)) calc(14px + var(--sr)) 10px calc(14px + var(--sl))}
 #say,#spd{background:#10343acc;border-radius:14px;padding:6px 14px}
 .btns{position:absolute;top:calc(10px + var(--st));right:calc(12px + var(--sr));display:flex;gap:8px;pointer-events:auto}
-#say{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-size:22px;font-weight:700;text-align:center;width:max-content;max-width:86vw;opacity:0;transition:opacity .2s}#say.on{opacity:1}
+#say{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-size:22px;font-weight:700;text-align:center;width:max-content;max-width:86%;opacity:0;transition:opacity .2s}#say.on{opacity:1}
 #spd{position:absolute;bottom:calc(12px + var(--sb));left:50%;transform:translateX(-50%);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 /* list */
 /* choice of place */.pl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:14px 0 4px;font-weight:600}.seg{display:inline-flex;gap:4px;background:var(--mid);border-radius:22px;padding:4px}.seg button{min-height:44px;padding:0 16px;border:0;border-radius:20px;background:none;color:inherit;font-weight:700}.seg .on{background:#ffd27a;color:#10343a}.pl2 .seg{grid-column:2/-1;justify-self:start}
-#menu,#set{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--deep);padding:calc(18px + var(--st)) calc(18px + var(--sr)) calc(28px + var(--sb)) calc(18px + var(--sl))}
-#menu>div{max-width:1040px;margin:auto;display:grid;gap:14px}
-.grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+:root.turn{--st:env(safe-area-inset-right,0px);--sr:env(safe-area-inset-bottom,0px);--sb:env(safe-area-inset-left,0px);--sl:env(safe-area-inset-top,0px)}
+.turn #menu .pane,.turn #set,.turn #side,.turn #res{touch-action:pan-x pan-y}.turn input[type=range]{touch-action:pan-x}
+/* home screen: the hall moves slowly behind, everything to press is on the left */
+#menu{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b272cf2 0,#0b272cd9 30%,#0b272c00 62%)}
+.pane{position:absolute;left:0;top:0;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;pointer-events:auto;scrollbar-width:thin;padding:calc(20px + var(--st)) 20px calc(16px + var(--sb)) calc(28px + var(--sl))}
+#hm{width:calc(min(430px,50%) + var(--sl));display:flex;flex-direction:column;gap:14px}#hm h1{font-size:54px;line-height:.95;max-width:7em;margin-top:auto}#hm #how{font-size:17px;max-width:24em}
+#hb{display:grid;grid-template-columns:1fr 1fr;gap:10px}#hb .b{min-height:52px;font-size:19px;background:#fff6ea24;color:var(--ink)}#hb #mlearn{grid-column:span 2;min-height:64px;border-radius:32px;font-size:24px;background:var(--hot);color:#2a1002}
+#hm .pl{margin:0}#hm .seg{background:#fff6ea1f}#cred{font-size:12px;line-height:1.3;opacity:.8;margin-top:auto}#padmsg{font-size:15px;color:var(--sun)}
+#hl{width:calc(min(800px,66%) + var(--sl));background:#10343ae8;display:grid;gap:12px;align-content:start}#hl header{display:flex;gap:14px;align-items:center}
+.short #hm{gap:9px;padding-top:calc(12px + var(--st));padding-bottom:calc(8px + var(--sb))}.short #hm h1{font-size:36px;max-width:none}.short #how{display:none}.short #hb #mlearn{min-height:54px;font-size:21px}.short #hb .b{min-height:46px;font-size:17px}.short #cred{font-size:11px;line-height:1.2}
+.narrow #menu{background:#0b272ccc}.narrow #hm,.narrow #hl{width:100%}
+#set{position:absolute;z-index:3;left:0;top:0;bottom:0;width:calc(min(680px,80%) + var(--sl));overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--deep);padding:calc(18px + var(--st)) 22px calc(28px + var(--sb)) calc(22px + var(--sl))}.narrow #set{width:100%}
+.grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .lv{margin:14px 0 0;font-size:22px;font-weight:700;display:flex;gap:10px;align-items:baseline}.lv small{font-size:15px;font-weight:500;opacity:.8}
 .tr{display:grid;grid-template-columns:2em 1fr;gap:2px 6px;text-align:left;padding:10px 12px;border:0;border-radius:12px;background:var(--mid);line-height:1.25;align-content:start}
 .tr i{font-style:normal;font-weight:700;color:var(--sun);font-size:18px;font-variant-numeric:tabular-nums}.tr b{font-size:18px;font-weight:700}.tr span{grid-column:2;font-size:15px;opacity:.9}
@@ -74,19 +84,18 @@ h1{margin:0;font-size:clamp(32px,6vw,46px);line-height:1;font-weight:700}h2{marg
 .cr button[aria-pressed=true]{background:var(--sun);color:#2a1a02}#play{background:var(--hot);color:#2a1002;flex:1.6 1 0;min-width:60px}
 #cams{position:absolute;z-index:2;right:calc(12px + var(--sr));top:calc(62px + var(--st));display:grid;grid-template-columns:1fr 1fr;gap:6px;width:200px;padding:8px;background:#10343af2;border-radius:16px;pointer-events:auto}
 #cams button{height:44px;border:0;border-radius:10px;background:var(--mid);font-weight:700}#cams button[data-v=reset],#sk{grid-column:span 2}#sk{display:grid;grid-template-columns:44px 1fr 44px;gap:4px;align-items:center;text-align:center;font-weight:600;font-size:15px;line-height:1.15}
-@media(min-width:1100px) and (min-height:640px){:root{--side:290px}.sd{font-size:18px}#side p{font-size:17px}.gim{width:190px;font-size:18px}.gim div{height:24px}#tl{height:56px}#cap{font-size:21px;max-width:480px}#cap small{font-size:16px}#pip{width:340px}}
+:root.wide{--side:290px}.wide .sd{font-size:18px}.wide #side p{font-size:17px}.wide .gim{width:190px;font-size:18px}.wide .gim div{height:24px}.wide #tl{height:56px}.wide #cap{font-size:21px;max-width:480px}.wide #cap small{font-size:16px}.wide #pip{width:340px}
 /* replay: room for four graphs */
-.rev #tl{height:136px;border-radius:0}.rev #gims{background:#10343a70}@media(min-width:1100px) and (min-height:640px){.rev #tl{height:160px}}@media(max-width:620px){.rev #tl{height:112px}.rev .gim{max-width:104px}}@media(max-height:430px){.rev #tl{height:96px}.rev .gim{width:74px}}
+.rev #tl{height:136px;border-radius:0}.rev #gims{background:#10343a70}.wide .rev #tl{height:160px}.narrow .rev #tl{height:112px}.narrow .rev .gim{max-width:104px}.short .rev #tl{height:96px}.short .rev .gim{width:74px}
 /* settings */
 #set>div{max-width:680px;margin:auto;display:grid;gap:14px}#set header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;min-height:44px}.row select{grid-column:span 2}.row output{text-align:right;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}input[type=checkbox]{width:26px;height:26px;accent-color:var(--hot)}
 select{font-size:16px;height:44px;background:var(--mid);border:0;border-radius:10px;padding:0 10px}meter{width:100%;height:14px}
 .ax{display:grid;grid-template-columns:5em minmax(0,7em) auto minmax(0,1fr);gap:10px;align-items:center}.ax label{display:flex;align-items:center;gap:6px}
-@media(max-width:620px){#hud .btns{left:8px;right:8px;gap:5px}#hud .btns .chip{flex:1 1 auto;padding:0 6px}#fsp{left:8px;right:8px;top:calc(62px + var(--st))}#fdock{bottom:auto;top:calc(124px + var(--st))}#fdock .gim{width:132px}#res{top:calc(124px + var(--st));max-height:calc(100% - 134px)}#count{top:50%}#harr{top:66%}#say{top:58%}:root{--side:120px}#side{padding-left:calc(5px + var(--sl));padding-right:5px}.sd{font-size:14px;padding:5px;gap:4px}#side p{font-size:14px;margin-left:5px}
-#demo .btns{top:calc(62px + var(--st));left:8px;right:calc(8px + var(--sr));gap:5px}#demo .btns .chip{flex:1 1 auto;padding:0 6px;font-size:15px}#dname{left:8px;max-width:calc(100% - 16px);font-size:17px;padding:0 13px}#cap{left:8px;top:calc(114px + var(--st));max-width:calc(100% - 16px);font-size:16px;padding:7px 11px}#cams{top:calc(114px + var(--st));right:calc(8px + var(--sr));left:8px;width:auto;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:6px}#cams button[data-v=reset]{grid-column:auto}#cams button{font-size:15px}#sk{grid-column:span 2}
-#pip{top:auto;bottom:calc(var(--dock) + 18px + var(--sb));right:calc(8px + var(--sr));width:136px}#dock{left:6px;right:calc(6px + var(--sr));grid-template:"g" auto "t" auto "a" auto "b" auto/1fr;gap:6px}#gims{justify-content:center}.gim{flex:1 1 0;width:auto;max-width:132px}#tl{height:36px}.cr{padding:5px}}
-@media(max-height:430px){:root{--side:172px}.sd{font-size:15px}.gim{width:92px;font-size:13px}.gim div{height:16px;margin-top:1px}#gims,.gs{padding:5px}#res{left:calc(10px + var(--sl));transform:none;top:calc(8px + var(--st));max-height:calc(100% - 16px);gap:4px;padding:10px 14px}#count{top:16%;font-size:90px}#fcap{font-size:15px;padding:3px 12px}#tl{height:28px}#dock{gap:6px;bottom:calc(6px + var(--sb))}#cap{font-size:15px;padding:6px 12px}#pip{width:clamp(130px,24%,220px)}}
+.narrow #hud .btns{left:8px;right:8px;gap:5px}.narrow #hud .btns .chip{flex:1 1 auto;padding:0 6px}.narrow #fsp{left:8px;right:8px;top:calc(62px + var(--st))}.narrow #fdock{bottom:auto;top:calc(124px + var(--st))}.narrow #fdock .gim{width:132px}.narrow #res{top:calc(124px + var(--st));max-height:calc(100% - 134px)}.narrow #count{top:50%}.narrow #harr{top:66%}.narrow #say{top:58%}:root.narrow{--side:120px}.narrow #side{padding-left:calc(5px + var(--sl));padding-right:5px}.narrow .sd{font-size:14px;padding:5px;gap:4px}.narrow #side p{font-size:14px;margin-left:5px}.narrow #demo .btns{top:calc(62px + var(--st));left:8px;right:calc(8px + var(--sr));gap:5px}.narrow #demo .btns .chip{flex:1 1 auto;padding:0 6px;font-size:15px}.narrow #dname{left:8px;max-width:calc(100% - 16px);font-size:17px;padding:0 13px}.narrow #cap{left:8px;top:calc(114px + var(--st));max-width:calc(100% - 16px);font-size:16px;padding:7px 11px}.narrow #cams{top:calc(114px + var(--st));right:calc(8px + var(--sr));left:8px;width:auto;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:6px}.narrow #cams button[data-v=reset]{grid-column:auto}.narrow #cams button{font-size:15px}.narrow #sk{grid-column:span 2}.narrow #pip{top:auto;bottom:calc(var(--dock) + 18px + var(--sb));right:calc(8px + var(--sr));width:136px}.narrow #dock{left:6px;right:calc(6px + var(--sr));grid-template:"g" auto "t" auto "a" auto "b" auto/1fr;gap:6px}.narrow #gims{justify-content:center}.narrow .gim{flex:1 1 0;width:auto;max-width:132px}.narrow #tl{height:36px}.narrow .cr{padding:5px}
+:root.short{--side:172px}.short .sd{font-size:15px}.short .gim{width:92px;font-size:13px}.short .gim div{height:16px;margin-top:1px}.short #gims,.short .gs{padding:5px}.short #res{left:calc(10px + var(--sl));transform:none;top:calc(8px + var(--st));max-height:calc(100% - 16px);gap:4px;padding:10px 14px}.short #count{top:16%;font-size:90px}.short #fcap{font-size:15px;padding:3px 12px}.short #tl{height:28px}.short #dock{gap:6px;bottom:calc(6px + var(--sb))}.short #cap{font-size:15px;padding:6px 12px}.short #pip{width:clamp(130px,24%,220px)}
+:root.tiny{--side:140px}.tiny .gim{width:76px;font-size:12px}.tiny.rev .gim,.tiny .rev .gim{width:70px}.tiny .cr{gap:4px;padding:4px}.tiny .cr button{min-width:31px}.tiny #play{min-width:58px}.tiny #dock{gap:5px}.tiny #demo .btns{gap:5px}.tiny #demo .chip{padding:0 9px;font-size:15px}.tiny #dname{max-width:calc(100% - 318px);font-size:16px;padding:0 12px}.tiny #cap{max-width:42%;font-size:14px}.tiny #cap small{font-size:13px}
 </style>
 </head>
 <body>
@@ -114,16 +123,15 @@ select{font-size:16px;height:44px;background:var(--mid);border:0;border-radius:1
     <div id="gims"><div class="gim"><canvas width="240" height="240" id="gc0"></canvas><div id="gt0"></div></div><div class="gim"><canvas width="240" height="240" id="gc1"></canvas><div id="gt1"></div></div></div>
     <div class="cr" id="crb"><button data-s="1">1×</button><button data-s=".5">½</button><button data-s=".25">¼</button><button data-s=".1">⅒</button></div></div>
 </div>
-<div id="menu"><div>
-  <h1>Whoop trick trainer</h1>
-  <p id="how">Pick a move. Watch the drone and both sticks, slow it down, then try it. Drag to turn the camera. Pinch or scroll to zoom.</p>
-  <div class="pl"><span>Place</span><div class="seg"><button data-place="hall">Lake hall</button><button data-place="plain">Plain room, faster</button></div></div>
-  <div id="list"></div>
-  <div class="lv">Just fly</div>
-  <div class="free"><button class="b" id="m1">Empty hall</button><button class="b" id="m0">Empty room, faster</button><button class="b" id="mset">Settings</button></div>
-  <p id="padmsg" hidden></p>
-  <p style="font-size:14px;opacity:.85">Drone model: <a style="color:inherit" href="https://sketchfab.com/3d-models/dji-avata2-e27ed758e2174a89a48368e84027f8d9" target="_blank" rel="noopener">DJI Avata2</a> by raphael.harris.gaffga, <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changed: simplified, recoloured, logos removed, scaled to 65 mm. This page is not connected to DJI.</p>
-</div></div>
+<div id="menu">
+  <div class="pane" id="hm"><h1>Whoop trick trainer</h1>
+    <p id="how">Watch a move with both sticks shown, slow it down, then fly it yourself.</p>
+    <div id="hb"><button class="b" id="mlearn">Learn tricks</button><button class="b" id="m1">Just fly</button><button class="b" id="mset">Settings</button></div>
+    <div class="pl"><div class="seg" role="group" aria-label="Place"><button data-place="hall">Lake hall</button><button data-place="plain">Plain room, faster</button></div></div>
+    <p id="padmsg" hidden></p>
+    <p id="cred">Drone model: <a style="color:inherit" href="https://sketchfab.com/3d-models/dji-avata2-e27ed758e2174a89a48368e84027f8d9" target="_blank" rel="noopener">DJI Avata2</a> by raphael.harris.gaffga, <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changed: simplified, recoloured, logos removed, scaled to 65 mm. This page is not connected to DJI.</p></div>
+  <div class="pane" id="hl" hidden><header><button class="b" id="mback">Back</button><h2>Learn tricks</h2></header><div id="list"></div></div>
+</div>
 <div id="set" hidden><div>
   <header><h2>Settings</h2><button class="b" id="bclose">Done</button></header>
   <label class="row"><span>Sound volume</span><input type="range" id="s-vol" min="0" max="100" step="1"><output id="o-vol"></output></label>
@@ -141,6 +149,23 @@ select{font-size:16px;height:44px;background:var(--mid);border:0;border-radius:1
   <p id="gpinfo">None found. Connect it, then move a stick.</p>
   <div id="gpmap" hidden></div>
 </div></div>
+<script>
+/* ---------- Always horizontal: a phone held upright gets the whole page turned a quarter turn ----------
+   Browsers on the iPhone cannot lock the screen sideways, so the page does it. VW and VH are the size as the player sees it. */
+let VW=innerWidth,VH=innerHeight,TURN=false;
+const touchy=matchMedia('(pointer:coarse)');
+function layout(){const w=innerWidth,h=innerHeight,r=document.documentElement,b=document.body;TURN=touchy.matches&&h>w;VW=TURN?h:w;VH=TURN?w:h;
+  const c=r.classList;c.toggle('turn',TURN);c.toggle('narrow',VW<=620);c.toggle('short',VH<=430);c.toggle('tiny',VW>620&&VW<760);c.toggle('wide',VW>=1100&&VH>=640);
+  b.style.cssText=TURN?`inset:auto;left:0;top:0;width:${VW}px;height:${VH}px;transform-origin:0 0;transform:translateX(${w}px) rotate(90deg)`:''}
+// a finger's place, and an element's box, in the turned page
+const LX=e=>TURN?e.clientY:e.clientX,LY=e=>TURN?innerWidth-e.clientX:e.clientY;
+const box=e=>{const r=e.getBoundingClientRect(),w=innerWidth;return TURN?{left:r.top,right:r.bottom,top:w-r.right,bottom:w-r.left,width:r.height,height:r.width}:r};
+layout();for(const n of['resize','orientationchange'])addEventListener(n,layout);
+// browsers move a slider along the screen's own axis, which is wrong in the turned page, so there the finger sets it here
+{let on=null;const slideTo=e=>{const r=box(on),x=LX(e.touches[0]),a=+on.min,b=+on.max,v=a+(b-a)*Math.min(1,Math.max(0,(x-r.left-13)/(r.width-26)));on.value=v;on.dispatchEvent(new Event('input',{bubbles:true}))};
+addEventListener('touchstart',e=>{if(TURN&&e.target.type=='range'){on=e.target;e.preventDefault();slideTo(e)}},{passive:false});
+addEventListener('touchmove',e=>{if(on){e.preventDefault();slideTo(e)}},{passive:false});for(const n of['touchend','touchcancel'])addEventListener(n,()=>{on=null})}
+</script>
 <script>
 /* ---------- Flight model: our own equations, numbers from 02-physics-spec.md ---------- */
 /* World: x right, y up, -z forward. Metres, seconds, kilograms. 500 steps a second. */
@@ -487,7 +512,7 @@ const DRONE={"body":{"p":"Xuvz44oFXuvL49cFEezJ5TMIDOz45FkJWuuW4xsGXOtX40sGEuzB4+
 /* ---------- Drawing (plain WebGL 2, no library) ---------- */
 const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
 // no 3D: say what to do and take away every button that could not work
-function no3D(){const m=$('menu');m.hidden=false;m.style.cssText='display:block;z-index:50';for(const e of m.querySelectorAll('.lv,.free,#list,#padmsg'))e.style.display='none';if($('no3d'))return;
+function no3D(){const m=$('menu');$('hm').hidden=false;$('how').style.display='block';m.hidden=false;m.className='off';m.style.cssText='display:block;z-index:50;background:var(--deep)';for(const e of m.querySelectorAll('#hb,.pl,#hl,#padmsg'))e.style.display='none';if($('no3d'))return;
   $('how').textContent='3D drawing is switched off here, so the trainer cannot start.';const o=document.createElement('div');o.id='no3d';o.innerHTML='<ol style="line-height:1.7;padding-left:1.3em"><li>Close this app or browser completely, then open it again.</li><li>If that does not help, open this page in Edge, Chrome or Safari.</li></ol><div class="free" style="display:flex"><button class="b">Try again</button></div>';o.querySelector('button').onclick=()=>location.reload();$('how').after(o)}
 if(!gl){no3D();throw Error('no webgl2')}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();no3D()});cv.addEventListener('webglcontextrestored',()=>location.reload());
@@ -677,7 +702,7 @@ function simulate(){stepDrone(D,ctl,W.solid,W.cast);
 let gd=null,AIR=null;
 // an arrow at the edge of the picture when the next hoop is out of view
 function arrow(h,m){const e=$('harr');if(!h){e.hidden=true;return}const p=h[1],c=i=>m[i]*p[0]+m[4+i]*p[1]+m[8+i]*p[2]+m[12+i],w=c(3),x=c(0),y=c(1),out=w<.02||Math.abs(x/w)>.92||Math.abs(y/w)>.9;e.hidden=!out;if(!out)return;
-  const a=Math.atan2(-y*cv.height,x*cv.width);e.style.transform=`translate(${Math.cos(a)*innerWidth*.34}px,${Math.sin(a)*innerHeight*.2}px) rotate(${a}rad)`}
+  const a=Math.atan2(-y*cv.height,x*cv.width);e.style.transform=`translate(${Math.cos(a)*VW*.34}px,${Math.sin(a)*VH*.2}px) rotate(${a}rad)`}
 function startGuide(){if(AIR?.M!=M){if(AIR){gl.deleteVertexArray(AIR.a);gl.deleteBuffer(AIR.b)}AIR=airMesh(M.F);AIR.M=M}const d=new Pilot({...DEF,mode:2},W.solid,M.t.start).d,f=M.F[0],sp=Math.hypot(...d.v);let run=.5*speed;if(sp>.1){const u=d.v.map(x=>-x/sp+1e-9),h=ray(...d.p,...u,9,W.solid,HO);run=Math.min(run,Math.max(0,h-.15)/sp)}
   D=d;gd={S:{...DEF,mode:2},ph:'cd',cd:3.2,p0:[...d.p],v0:[...d.v],run,f,rec:[],rings:[],ideal:[],T:[],sim:0,near:0,hold:0,m:0,tgt:f};$('res').hidden=true;tp=0;thr=f[7];acc=0;cam=null;rpm=Math.sqrt(clamp(d.n,0,1));for(const k in tch)delete tch[k];$('say').classList.remove('on');placeRun(1)}
 const placeRun=k=>{D.p=gd.p0.map((x,i)=>x-gd.v0[i]*gd.run*k)};
@@ -760,9 +785,9 @@ function lanesImg(w,h,r,dim){const o=document.createElement('canvas');o.width=w;
     g.globalAlpha=dim?.5:1;g.lineJoin='round';const ln=(A,c,t,a=0,b=1e9)=>{g.beginPath();A.forEach((f,k)=>{if(k>=a&&k<=b)g.lineTo(X(k),Y(f[i]))});for(const[col,wd]of[['#0a2529aa',t+2.2],[c,t]]){g.strokeStyle=col;g.lineWidth=wd*r;g.stroke()}};ln(F,'#3ff28c',2.4);ln(RV.R,'#ffffff',2);for(const[a,b]of RV.lanes[q])ln(RV.R,'#ff3b2a',3.2,a,b);
     g.globalAlpha=1;g.font=`600 ${fs}px "Saira Semi Condensed",sans-serif`;g.lineWidth=3*r;g.strokeStyle='#0a2529cc';g.strokeText(name,5*r,y0+r+fs);g.fillStyle='#fff6ea';g.fillText(name,5*r,y0+r+fs)});
   return o}
-function drawTL(){if(!M)return;const c=$('tl'),r=Math.min(2,devicePixelRatio||1);if(!TL||TL.M!=M||TL.iw!=innerWidth||TL.ih!=innerHeight){const w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(!w)return;c.width=w;c.height=h;const F=M.F,n=F.length;
+function drawTL(){if(!M)return;const c=$('tl'),r=Math.min(2,devicePixelRatio||1);if(!TL||TL.M!=M||TL.iw!=VW||TL.ih!=VH){const w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(!w)return;c.width=w;c.height=h;const F=M.F,n=F.length;
     const mk=col=>{const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');g.fillStyle='#0a2529';g.fillRect(0,0,w,h);g.beginPath();g.moveTo(0,h);for(let i=0;i<n;i+=2)g.lineTo(i/(n-1)*w,h-F[i][7]*(h-4*r));g.lineTo(w,h);g.closePath();g.fillStyle=col;g.fill();g.fillStyle='#fff6ea99';for(const q of M.caps)g.fillRect(q[0]/M.end*w-r/2,0,r,h);g.fillStyle='#fff6ea';g.font=`600 ${12*r}px "Saira Semi Condensed",sans-serif`;g.fillText('Throttle',6*r,14*r);return o};
-    TL={M,iw:innerWidth,ih:innerHeight,w,h,a:RV?lanesImg(w,h,r,1):mk('#4d8d96'),b:RV?lanesImg(w,h,r,0):mk('#ff7a2f'),g:c.getContext('2d')}}
+    TL={M,iw:VW,ih:VH,w,h,a:RV?lanesImg(w,h,r,1):mk('#4d8d96'),b:RV?lanesImg(w,h,r,0):mk('#ff7a2f'),g:c.getContext('2d')}}
   const{w,h,g}=TL,x=tp/(RV?RV.end:M.end)*w;g.clearRect(0,0,w,h);g.drawImage(TL.a,0,0);if(x>=1)g.drawImage(TL.b,0,0,x,h,0,0,x,h);g.fillStyle='#fff6ea';g.fillRect(x-1.5*r,0,3*r,h)}
 let lastStep=-1,lead=0;
 function demoTick(dt){const E=RV?RV.end:M.end;if(RV)tp=Math.min(tp,E);if(play&&!scrub){if(tp>=E){endWait+=dt;if(endWait>1){tp=0;endWait=0}}else tp=Math.min(E,tp+dt*speed)}
@@ -776,7 +801,7 @@ const go=(d)=>{const c=RV?RV.marks:M.caps,k=stepAt(tp,c),j=d<0?(tp-c[k][0]>.12*M
 const setSpeed=s=>{speed=s;document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==s))};setSpeed(.5);
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{setSpeed(+b.dataset.s);if(MODE=='fly')return;play=true;if(tp>=M.end)tp=0;sound()});
 $('play').onclick=()=>{play=!play;if(play&&tp>=M.end)tp=0;sound()};$('sprev').onclick=()=>go(-1);$('snext').onclick=()=>go(1);
-{const c=$('tl'),f=e=>{const r=c.getBoundingClientRect();tp=clamp((e.clientX-r.left)/r.width,0,1)*(RV?RV.end:M.end);endWait=0};c.onpointerdown=e=>{scrub=true;try{c.setPointerCapture(e.pointerId)}catch{}f(e)};c.onpointermove=e=>{if(scrub)f(e)};c.onpointerup=c.onpointercancel=()=>{scrub=false};c.onkeydown=e=>{const d=e.key=='ArrowRight'?.05:e.key=='ArrowLeft'?-.05:0;if(d){tp=clamp(tp+d,0,M.end);play=false;e.stopPropagation()}}}
+{const c=$('tl'),f=e=>{const r=box(c);tp=clamp((LX(e)-r.left)/r.width,0,1)*(RV?RV.end:M.end);endWait=0};c.onpointerdown=e=>{scrub=true;try{c.setPointerCapture(e.pointerId)}catch{}f(e)};c.onpointermove=e=>{if(scrub)f(e)};c.onpointerup=c.onpointercancel=()=>{scrub=false};c.onkeydown=e=>{const d=e.key=='ArrowRight'?.05:e.key=='ArrowLeft'?-.05:0;if(d){tp=clamp(tp+d,0,M.end);play=false;e.stopPropagation()}}}
 $('dcam').onclick=()=>{const o=$('cams').hidden;$('cams').hidden=!o;$('dcam').setAttribute('aria-expanded',o)};
 const VIEW={side:[80,12],back:[0,16],top:[0,84]};
 document.querySelectorAll('#cams button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(b.dataset.z){T.zoom=clamp(T.zoom*b.dataset.z,.25,2.5);inside=false}else if(v=='pilot')inside=!inside;else if(v=='reset'){T.zoom=1;inside=false;az=M.t.az??58;el=M.t.el??15}else{[az,el]=VIEW[v];inside=false}$('piptx').textContent=inside?'Outside view':'Pilot view';save()});
@@ -785,22 +810,23 @@ $('skin').innerHTML=SKINS.map((k,i)=>`<option value="${i}">${k.n}</option>`).joi
 $('pip').onclick=()=>{inside=!inside;$('piptx').textContent=inside?'Outside view':'Pilot view'};$('dback').onclick=()=>show('menu');$('dnext').onclick=()=>startDemo((M.i+1)%TR.length);$('rreplay').onclick=startReview;$('ragain').onclick=()=>{restart();sound()};$('dtry').onclick=()=>{startFly(M.t.scene)};
 
 /* ---------- Pages ---------- */
-function show(m){MODE=m;paused=false;$('menu').hidden=m!='menu';$('demo').hidden=m!='demo';$('hud').hidden=m!='fly';$('side').hidden=m!='demo';document.body.classList.toggle('demo',m=='demo');document.body.classList.toggle('rev',m=='demo'&&!!RV);$('sl').hidden=$('sr').hidden=true;for(const s in tch)delete tch[s];$('piptx').textContent=inside?'Outside view':'Pilot view';last=performance.now()}
+const openList=o=>{$('hm').hidden=o;$('hl').hidden=!o};$('mlearn').onclick=()=>openList(true);$('mback').onclick=()=>openList(false);
+function show(m){if(m=='menu'){openList(false);gd=null;RV=null;cam=null}MODE=m;paused=false;$('set').hidden=true;$('menu').hidden=m!='menu';$('demo').hidden=m!='demo';$('hud').hidden=m!='fly';$('side').hidden=m!='demo';document.body.classList.toggle('demo',m=='demo');document.body.classList.toggle('rev',m=='demo'&&!!RV);$('sl').hidden=$('sr').hidden=true;for(const s in tch)delete tch[s];$('piptx').textContent=inside?'Outside view':'Pilot view';last=performance.now()}
 $('list').innerHTML=LEVELS.map((n,l)=>{const a=TR.map((t,i)=>[t,i]).filter(x=>x[0].lv==l);return`<div class="lv">${n}<small>${a.length} moves</small></div><div class="grp">${a.map(([t,i])=>`<button class="tr" data-i="${i}"><i>${i+1}</i><b>${t.name}</b><span>${t.about}</span></button>`).join('')}</div>`}).join('');
 $('slist').innerHTML=LEVELS.map((n,l)=>`<p>${n}</p>`+TR.map((t,i)=>t.lv==l?`<button class="sd" data-i="${i}"><i>${i+1}</i><span>${t.name}</span></button>`:'').join('')).join('');
 const sds=[...document.querySelectorAll('.sd')];sds.forEach(b=>b.onclick=()=>startDemo(+b.dataset.i));
 // highlight the move being shown, and scroll the list only if it is out of sight
-function markMove(i){const S=$('side');for(const b of sds){const on=+b.dataset.i==i;b.setAttribute('aria-current',on);if(on){const q=b.getBoundingClientRect(),y=S.getBoundingClientRect();if(q.top<y.top+8||q.bottom>y.bottom-8)S.scrollTop+=q.top-y.top-y.height*.4}}}
+function markMove(i){const S=$('side');for(const b of sds){const on=+b.dataset.i==i;b.setAttribute('aria-current',on);if(on){const q=box(b),y=box(S);if(q.top<y.top+8||q.bottom>y.bottom-8)S.scrollTop+=q.top-y.top-y.height*.4}}}
 document.querySelectorAll('.tr').forEach(b=>b.onclick=()=>startDemo(+b.dataset.i));
 
 /* ---------- Controls: touch, keyboard, radio or gamepad ---------- */
 let thr=.5;const RAD=62,tch={},keys={},orb={};
 const stickAt=(side,f,x,y)=>{const e=$(side?'sr':'sl');e.hidden=false;e.style.left=f.cx+'px';e.style.top=f.cy+'px';e.classList.toggle('on',x!=null);e.firstElementChild.style.transform=`translate(${(x??f.cx)-f.cx}px,${(y??f.cy)-f.cy}px)`};
-const home=s=>({cx:s?innerWidth-Math.min(120,innerWidth*.24):Math.min(120,innerWidth*.24),cy:innerHeight-Math.min(112,innerHeight*.3)}),springy=()=>!gd&&T.mode==0;
-$('pad').addEventListener('pointerdown',e=>{e.preventDefault();try{$('pad').setPointerCapture(e.pointerId)}catch{}if(MODE=='demo'){$('cams').hidden=true;orb[e.pointerId]=[e.clientX,e.clientY];return}if(MODE!='fly'||paused)return;const s=e.clientX>innerWidth/2?1:0;if(tch[s])return;
-  const t=tch[s]={id:e.pointerId,cx:e.clientX,cy:e.clientY,x:e.clientX,y:e.clientY};if(!s&&!springy())t.cy=e.clientY+(thr-.5)*2*RAD;gpOn=false;gpRef=null;gpT=0});
-addEventListener('pointermove',e=>{const o=orb[e.pointerId];if(o){const k=Object.keys(orb);if(k.length>1){const q=orb[k.find(x=>x!=e.pointerId)],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(e.clientX-q[0],e.clientY-q[1]);if(b>5)T.zoom=clamp(T.zoom*a/b,.25,2.5)}else{az-=(e.clientX-o[0])*.4;el=clamp(el+(e.clientY-o[1])*.3,-8,86)}orb[e.pointerId]=[e.clientX,e.clientY]}
-  for(const s in tch)if(tch[s]?.id==e.pointerId){tch[s].x=e.clientX;tch[s].y=e.clientY}});
+const home=s=>({cx:s?VW-Math.min(120,VW*.24):Math.min(120,VW*.24),cy:VH-Math.min(112,VH*.3)}),springy=()=>!gd&&T.mode==0;
+$('pad').addEventListener('pointerdown',e=>{e.preventDefault();try{$('pad').setPointerCapture(e.pointerId)}catch{}if(MODE=='demo'){$('cams').hidden=true;orb[e.pointerId]=[LX(e),LY(e)];return}if(MODE!='fly'||paused)return;const s=LX(e)>VW/2?1:0;if(tch[s])return;
+  const t=tch[s]={id:e.pointerId,cx:LX(e),cy:LY(e),x:LX(e),y:LY(e)};if(!s&&!springy())t.cy=LY(e)+(thr-.5)*2*RAD;gpOn=false;gpRef=null;gpT=0});
+addEventListener('pointermove',e=>{const o=orb[e.pointerId];if(o){const k=Object.keys(orb);if(k.length>1){const q=orb[k.find(x=>x!=e.pointerId)],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(LX(e)-q[0],LY(e)-q[1]);if(b>5)T.zoom=clamp(T.zoom*a/b,.25,2.5)}else{az-=(LX(e)-o[0])*.4;el=clamp(el+(LY(e)-o[1])*.3,-8,86)}orb[e.pointerId]=[LX(e),LY(e)]}
+  for(const s in tch)if(tch[s]?.id==e.pointerId){tch[s].x=LX(e);tch[s].y=LY(e)}});
 $('pad').addEventListener('wheel',e=>{if(MODE=='demo'){T.zoom=clamp(T.zoom*(1+e.deltaY*.001),.25,2.5);save()}},{passive:true});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(orb[e.pointerId])save();delete orb[e.pointerId];for(const s in tch)if(tch[s]?.id==e.pointerId)delete tch[s]});
 for(const n of['gesturestart','contextmenu','dblclick'])document.addEventListener(n,e=>e.preventDefault());
@@ -859,29 +885,36 @@ function gpUI(g){$('gpmap').hidden=!g;$('gpinfo').textContent=g?'Found '+g.id.sp
 // where to fly: one choice for the tricks and for free flying
 function setPlace(simple){if(T.simple!=simple){T.simple=simple;save();if(MODE=='fly'){W=place(W.id);restart()}}for(const b of document.querySelectorAll('[data-place]')){const on=(b.dataset.place=='plain')==T.simple;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}}
 for(const b of document.querySelectorAll('[data-place]'))b.onclick=()=>setPlace(b.dataset.place=='plain');setPlace(T.simple);
-$('m0').onclick=()=>{setPlace(true);M=null;setSpeed(1);startFly('open')};$('m1').onclick=()=>{setPlace(false);M=null;setSpeed(1);startFly('open')};
+$('m1').onclick=()=>{M=null;setSpeed(1);startFly('open')};
 $('bexit').onclick=()=>{if(M){const i=M.i;startDemo(i)}else show('menu')};$('breset').onclick=()=>{restart();sound()};$('bview').onclick=()=>{fpv=!fpv;cam=null};
 const openSet=()=>{paused=true;fill();$('set').hidden=false};$('bset').onclick=$('mset').onclick=openSet;$('bclose').onclick=()=>{$('set').hidden=true;paused=false;sound()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)AC?.suspend?.();else if(MODE!='menu')AC?.resume?.()});
 
 /* ---------- Frame loop ---------- */
 const BODY=packed(DRONE.body),BLADE=DRONE.blade.map(packed),DISC=discMesh();let spin=0,rpm=0; // loaded once, kept for every move
-// get the backgrounds ready while you read the list, so moves open at once
-{const todo=[...new Set(TR.map(t=>t.scene))],idle=window.requestIdleCallback||(f=>setTimeout(f,60));const step=()=>{if(!todo.length)return;if(MODE=='menu'){const keep=W;place(todo.shift());W=keep}setTimeout(()=>idle(step),40)};setTimeout(step,300)}
+// get the backgrounds ready while you read the list, so moves open at once (not on the home screen, where it would make the picture stutter)
+{const todo=[...new Set(TR.map(t=>t.scene))],idle=window.requestIdleCallback||(f=>setTimeout(f,60));const step=()=>{if(!todo.length)return;if(MODE=='menu'&&!$('hl').hidden){const keep=W;place(todo.shift());W=keep}setTimeout(()=>idle(step),$('hl').hidden?300:40)};setTimeout(step,300)}
 let scale=1,tried=0,wait=0,last=0,acc=0,ema=16.7,slow=0,clock=0,fps=60;
-function size(){const r=(innerWidth>900?clamp(devicePixelRatio||1,1.5,2):Math.min(devicePixelRatio||1,T.simple?1.5:2))*scale,w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}}
-function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;const dt=clamp(raw,0,.05);camDt=dt;if(!paused&&(MODE!='demo'||(play&&tp<M.end)||scrub)){const k=dt*speed,q=Math.sqrt(clamp(D.n,0,1));rpm+=(q-rpm)*(1-Math.exp(-k*(q>rpm?14:1.1)));spin=(spin+dt*(6+70*smooth01((rpm-.15)/.3))*Math.min(1,rpm*5))%6.2832} // props speed up fast and coast down slowly, so a short throttle cut stays a blur
-  clock+=dt;readSticks(dt);hum();if(MODE=='menu')return;
+function size(){const r=(VW>900?clamp(devicePixelRatio||1,1.5,2):Math.min(devicePixelRatio||1,T.simple?1.5:2))*scale,w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}}
+function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;const dt=clamp(raw,0,.05);camDt=dt;if((!paused||MODE=='menu')&&(MODE!='demo'||(play&&tp<M.end)||scrub)){const k=dt*speed,q=Math.sqrt(clamp(D.n,0,1));rpm+=(q-rpm)*(1-Math.exp(-k*(q>rpm?14:1.1)));spin=(spin+dt*(6+70*smooth01((rpm-.15)/.3))*Math.min(1,rpm*5))%6.2832} // props speed up fast and coast down slowly, so a short throttle cut stays a blur
+  clock+=dt;readSticks(dt);hum();
   if(raw<.2){ema+=(raw*1000-ema)*.05;fps=1000/ema;if(wait>0){if(--wait==0&&ema>tried*.93){scale=1;tried=-1}}
     else if(tried>=0){slow=ema>19.5?slow+1:0;if(slow>60&&scale>.5){tried=ema;scale*=.72;slow=0;wait=90}}}
+  if(MODE=='menu'){menuTick(dt);draw();return}
   if(MODE=='demo')demoTick(dt);
   else{if(!paused&&gd)guideTick(dt);else if(!paused){acc+=dt*speed;while(acc>=DT){simulate();acc-=DT}lead=acc}else lead=0;drawGuide();$('sl').style.visibility=$('sr').style.visibility=paused?'hidden':'';txt('spd',Math.round(Math.hypot(...D.v)*3.6)+' km/h');if(sayT>0&&(sayT-=dt)<=0)$('say').classList.remove('on')}
   if(MODE=='fly'&&lead){const p=D.p;D.p=p.map((x,i)=>x+D.v[i]*lead);draw();D.p=p}else draw()}
+/* home screen: the drone hovers beside the buttons while the view swings slowly across the windows */
+let menuT=0,menuX=null;const still=matchMedia('(prefers-reduced-motion:reduce)');
+function menuTick(dt){if(!still.matches)menuT+=dt;const t=menuT,a=.05*Math.sin(t*.9),b=.06*Math.sin(t*.7+1),y=-.05+.35*Math.sin(t*.13);W=place('open');D.p=[.03*Math.sin(t*.6),1.5+.03*Math.sin(t*1.1),0];
+  const q=[Math.sin(a/2),0,Math.sin(b/2)],w=Math.sqrt(1-q[0]*q[0]-q[2]*q[2]),s=Math.sin(y/2+1.57),c=Math.cos(y/2+1.57);D.q=[c*q[0]+s*q[2],s*w,c*q[2]-s*q[0],c*w];D.n=.45;
+  const p=$('hl').hidden?$('hm'):$('hl'),f=p.offsetWidth/VW;menuX=menuX==null?(f<.9?f:0):menuX+((f<.9?f:0)-menuX)*(1-Math.exp(-5*dt))}
+function menuCam(){const a=-.65+.62*Math.sin(menuT*.085),e=[Math.sin(a)*.92,1.66+.04*Math.sin(menuT*.11),Math.cos(a)*.92];return[e,look(e,[0,1.43,0]),1]}
 function pilotCam(tilt){const a=tilt*Math.PI/180,c=Math.cos(a),s=Math.sin(a),o=rot(D.q,0,.012,-.022),e=[D.p[0]+o[0],D.p[1]+o[1],D.p[2]+o[2]];return[e,viewM(e,rot(D.q,1,0,0),rot(D.q,0,c,s),rot(D.q,0,-s,c)),0]}
 function outCam(){const u=clamp(moveT()*100,0,M.C.length-1),i=Math.min(M.C.length-2,Math.floor(u)),c=M.C[i].map((x,j)=>{const y=x+(M.C[i+1][j]-x)*(u-i);return RV?y+(D.p[j]-GH[j])*.5:y}),wide=RV?1+.35*Math.hypot(D.p[0]-GH[0],D.p[1]-GH[1],D.p[2]-GH[2]):1,a=az*RADS,b=el*RADS,k=cv.width<cv.height?1.25:1,d=[Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a)],e=c.map((x,j)=>x+d[j]*dist*T.zoom*k*wide);for(let j=0;j<3;j++)e[j]=clamp(e[j],[-5.8,.12,-6.8][j],[5.8,8.8,6.8][j]);return[e,look(e,c),1]}
 function chaseCam(){const f=rot(D.q,0,0,-1),l=Math.hypot(f[0],f[2])||1;let d=[-f[0]/l*.42,.17,-f[2]/l*.42];const L=Math.hypot(...d),h=ray(...D.p,d[0]/L+1e-9,d[1]/L,d[2]/L+1e-9,L+.05,W.solid,HO),k=Math.max(.12,h-.05)/L;d=d.map((x,i)=>D.p[i]+x*Math.min(1,k));const kc=1-Math.exp(-9*camDt);cam=cam?cam.map((x,i)=>x+(d[i]-x)*kc):d;return[cam,look(cam,[D.p[0],D.p[1]+.03,D.p[2]]),1]}
 const boxes=P=>{gl.uniform3fv(P.u['ba[0]'],W.ba);gl.uniform3fv(P.u['bb[0]'],W.bb);if(P.u['bc[0]'])gl.uniform3fv(P.u['bc[0]'],W.bc)};
-function scene([e,V,out],as,fov,big,trail,wpx,up=0){const P=persp(fov,as);P[9]-=up;const m=mul(P,V);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);const Q=W.simple?plain:room;gl.useProgram(Q.p);gl.uniformMatrix4fv(Q.u.V,false,m);gl.uniform1f(Q.u.next,1);gl.uniform1f(Q.u.time,MODE=='demo'?0:clock%62.83);gl.uniform3fv(Q.u.eye,e);gl.uniform3fv(Q.u.dp,D.p);if(!W.simple)boxes(Q);gl.bindVertexArray(W.mesh.a);gl.drawElements(gl.TRIANGLES,W.mesh.n,gl.UNSIGNED_INT,0);
+function scene([e,V,out],as,fov,big,trail,wpx,up=0){const P=persp(fov,as);P[9]-=up;if(MODE=='menu')P[8]-=menuX||0;const m=mul(P,V);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);const Q=W.simple?plain:room;gl.useProgram(Q.p);gl.uniformMatrix4fv(Q.u.V,false,m);gl.uniform1f(Q.u.next,1);gl.uniform1f(Q.u.time,MODE=='demo'?0:clock%62.83);gl.uniform3fv(Q.u.eye,e);gl.uniform3fv(Q.u.dp,D.p);if(!W.simple)boxes(Q);gl.bindVertexArray(W.mesh.a);gl.drawElements(gl.TRIANGLES,W.mesh.n,gl.UNSIGNED_INT,0);
   if(W.shell){gl.useProgram(hallP.p);gl.uniformMatrix4fv(hallP.u.V,false,m);gl.uniform3fv(hallP.u.eye,e);gl.uniform3fv(hallP.u.dp,D.p);gl.uniform1f(hallP.u.skw,SKYW);['sk','tw','mu'].forEach((n,i)=>{gl.activeTexture(gl.TEXTURE4+i);gl.bindTexture(gl.TEXTURE_2D,HALLTEX[i]);gl.uniform1i(hallP.u[n],4+i)});gl.activeTexture(gl.TEXTURE0);boxes(hallP);gl.bindVertexArray(W.shell.a);gl.drawElements(gl.TRIANGLES,W.shell.n,gl.UNSIGNED_INT,0)}
   gl.disable(gl.CULL_FACE);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   if(trail){gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(trailP.p);gl.uniformMatrix4fv(trailP.u.V,false,m);gl.uniform2f(trailP.u.px,...wpx);gl.uniform1f(trailP.u.now,tp);gl.uniform1f(trailP.u.now,moveT());gl.uniform4f(trailP.u.tint,.25,.95,.55,RV?1:0);gl.bindVertexArray(TM.a);gl.drawArrays(gl.TRIANGLE_STRIP,0,TM.n);if(RV&&TM2){gl.uniform1f(trailP.u.now,tp);gl.uniform4f(trailP.u.tint,0,0,0,0);gl.bindVertexArray(TM2.a);gl.drawArrays(gl.TRIANGLE_STRIP,0,TM2.n)}gl.depthMask(true);gl.disable(gl.BLEND)}
@@ -889,8 +922,9 @@ function scene([e,V,out],as,fov,big,trail,wpx,up=0){const P=persp(fov,as);P[9]-=
   if(out)drawDrone(m,e,big,rpm,spin,BODY,BLADE,DISC);if(out&&RV&&GH&&MODE=='demo')drawGhost(m,e,big,GH.slice(0,3),GH.slice(3,7),BODY)}
 let dockH=0,camDt=.016;
 function draw(){size();const w=cv.width,h=cv.height,as=w/h,fp=as>1?1.42:1.7;gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,w,h);gl.clearColor(.06,.2,.23,1);gl.clear(16640);
-  if(MODE=='fly'){const H=cv.clientHeight,f=$('fdock'),up=!gd?0:innerWidth<=620?-clamp((f.offsetTop+f.offsetHeight)/H,0,.45):clamp(f.offsetHeight/H*.6,0,.35);scene(fpv?pilotCam(gd?DEF.tilt:T.tilt*(T.mode==0?.3:1)):chaseCam(),as,fpv?fp:1.1,1,false,null,up);return}
-  const big=RV?1.8:M.t.big||2.8,k=w/cv.clientWidth,x0=cv.getBoundingClientRect().left,r=$('pip').getBoundingClientRect(),dk=$('dock').offsetHeight,O=outCam(),F=pilotCam(DEF.tilt);if(dk!=dockH){dockH=dk;document.documentElement.style.setProperty('--dock',dk+'px')}
+  if(MODE=='menu'){scene(menuCam(),as,.95,2.6,false,null);return}
+  if(MODE=='fly'){const H=cv.clientHeight,f=$('fdock'),up=!gd?0:VW<=620?-clamp((f.offsetTop+f.offsetHeight)/H,0,.45):clamp(f.offsetHeight/H*.6,0,.35);scene(fpv?pilotCam(gd?DEF.tilt:T.tilt*(T.mode==0?.3:1)):chaseCam(),as,fpv?fp:1.1,1,false,null,up);return}
+  const big=RV?1.8:M.t.big||2.8,k=w/cv.clientWidth,x0=box(cv).left,r=box($('pip')),dk=$('dock').offsetHeight,O=outCam(),F=pilotCam(DEF.tilt);if(dk!=dockH){dockH=dk;document.documentElement.style.setProperty('--dock',dk+'px')}
   scene(inside?F:O,as,inside?fp:.9,big,!inside,[w/2/k,h/2/k],inside?0:clamp((dk-(as<1?200:50))/(h/k),0,.5)); // lift the picture so the drone sits above the sticks
   const x=Math.round((r.left-x0+2)*k),y=Math.round(h-(r.bottom-2)*k),a=Math.round((r.width-4)*k),b=Math.round((r.height-4)*k);gl.enable(gl.SCISSOR_TEST);gl.scissor(x,y,a,b);gl.viewport(x,y,a,b);gl.clear(16640);scene(inside?O:F,a/b,inside?.9:1.3,big,inside,[a/2/k,b/2/k]);gl.disable(gl.SCISSOR_TEST)}
 requestAnimationFrame(t=>{last=t;frame(t)});
