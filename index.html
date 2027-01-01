@@ -2,58 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Living room laps</title>
-<meta name="claude:search" content="A 3D browser game for phones: fly a tiny ducted drone around a living room, through gates, under a table, out of the door and back through a wall hatch. First-person camera view, two touch sticks or a gamepad, lap times, three flying modes and a tuning panel. An FPV micro drone flight simulator with realistic physics.">
+<title>Whoop trick trainer</title>
+<meta name="claude:search" content="Learn to fly an FPV tiny whoop: watch basic moves and freestyle tricks in 3D with both radio sticks shown, slow them down, step through them, see the pilot's view, then try them yourself. Split S, power loop, Matty flip, reverse wall ride, 90 and 180 degree turns and more, flown by a physics model. Includes a living room lap course.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--ink:#fff6ea;--deep:#10343a;--hot:#ff7a2f;--sun:#ffd27a}
+:root{color-scheme:dark;--ink:#fff6ea;--deep:#10343a;--mid:#1c4a51;--hot:#ff7a2f;--sun:#ffd27a;--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--deep);color:var(--ink)}
-body{font:500 16px/1.45 "Saira Semi Condensed","Avenir Next Condensed",system-ui,sans-serif;position:fixed;inset:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+body{font:500 16px/1.4 "Saira Semi Condensed","Avenir Next Condensed",system-ui,sans-serif;position:fixed;inset:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
 [hidden]{display:none!important}
-button,select{font:inherit;color:inherit}
-button{cursor:pointer}
+button,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1{margin:0;font-size:clamp(32px,6vw,46px);line-height:1;font-weight:700}h2{margin:0;font-size:26px;line-height:1.1}h3{margin:10px 0 0;font-size:19px}p{margin:0;max-width:62ch}
+.chip{height:44px;padding:0 14px;border:0;border-radius:22px;background:#10343ad9;font-weight:600;white-space:nowrap}
+.b{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--ink);color:var(--deep);font-weight:700}
 #pad{position:absolute;inset:0;touch-action:none}
 .stick{position:absolute;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;border:2px solid #fff6ea88;background:#10343a33;pointer-events:none;opacity:.55}
 .stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff6eacc;border:2px solid #10343a66}
 .stick.on{opacity:1}
-#hud{position:absolute;inset:0;pointer-events:none;padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left))}
+#hud,#demo{position:absolute;inset:0;pointer-events:none}
+#hud{padding:calc(10px + var(--st)) calc(14px + var(--sr)) 10px calc(14px + var(--sl))}
 #times,#say,#spd{background:#10343acc;border-radius:14px;padding:6px 14px}
-#times{width:max-content;font-variant-numeric:tabular-nums;line-height:1.25}
-#times b{display:block;font-size:30px;font-weight:700;line-height:1.05}
-#btns{position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));display:flex;gap:8px;pointer-events:auto}
-#btns button{height:44px;padding:0 14px;border:0;border-radius:22px;background:#10343acc;font-weight:600}
-#say{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-size:22px;font-weight:700;text-align:center;width:max-content;max-width:86vw;opacity:0;transition:opacity .2s}
-#say.on{opacity:1}
-#spd{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-#start,#set{position:absolute;inset:0;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
-#start{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;background:linear-gradient(#10343a00 15%,#10343af2 78%)}
-h1{margin:0;font-size:clamp(34px,7vw,52px);line-height:1;font-weight:700}
-p{margin:0;max-width:60ch}
-#modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;max-width:860px}
-#modes button{text-align:left;padding:12px 16px;border:0;border-radius:14px;background:var(--ink);color:var(--deep);line-height:1.3}
-#modes b{display:block;font-size:21px;font-weight:700}
-#modes button:first-child{background:var(--hot);color:#2a1002}
-#set{background:#10343af7;touch-action:pan-y}
-#set>div{max-width:680px;margin:auto;display:grid;gap:14px}
-#set header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h2{margin:0;font-size:28px;line-height:1.1}h3{margin:10px 0 0;font-size:19px}
-.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;min-height:44px}
-.row output{text-align:right;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}
-input[type=checkbox]{width:26px;height:26px;accent-color:var(--hot)}
-.b{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--ink);color:var(--deep);font-weight:700}
-select{font-size:16px;height:44px;background:#1c4a51;border:0;border-radius:10px;padding:0 10px}
-meter{width:100%;height:14px}
-.ax{display:grid;grid-template-columns:5em minmax(0,7em) auto minmax(0,1fr);gap:10px;align-items:center}
-.ax label{display:flex;align-items:center;gap:6px}
-@media(max-width:480px){#times{margin-top:54px}}
-@media(max-height:430px){#start{gap:8px}h1{font-size:32px}#modes button{padding:8px 14px}}
+#times{width:max-content;font-variant-numeric:tabular-nums;line-height:1.25}#times b{display:block;font-size:30px;font-weight:700;line-height:1.05}
+.btns{position:absolute;top:calc(10px + var(--st));right:calc(12px + var(--sr));display:flex;gap:8px;pointer-events:auto}
+#say{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-size:22px;font-weight:700;text-align:center;width:max-content;max-width:86vw;opacity:0;transition:opacity .2s}#say.on{opacity:1}
+#spd{position:absolute;bottom:calc(12px + var(--sb));left:50%;transform:translateX(-50%);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+/* list */
+#menu,#set{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--deep);padding:calc(18px + var(--st)) calc(18px + var(--sr)) calc(28px + var(--sb)) calc(18px + var(--sl))}
+#menu>div{max-width:1040px;margin:auto;display:grid;gap:14px}
+.grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.lv{margin:14px 0 0;font-size:22px;font-weight:700;display:flex;gap:10px;align-items:baseline}.lv small{font-size:15px;font-weight:500;opacity:.8}
+.tr{display:grid;grid-template-columns:2em 1fr;gap:2px 6px;text-align:left;padding:10px 12px;border:0;border-radius:12px;background:var(--mid);line-height:1.25;align-content:start}
+.tr i{font-style:normal;font-weight:700;color:var(--sun);font-size:18px;font-variant-numeric:tabular-nums}.tr b{font-size:18px;font-weight:700}.tr span{grid-column:2;font-size:15px;opacity:.9}
+.free{display:flex;flex-wrap:wrap;gap:8px}
+/* demo */
+#dhead{position:absolute;left:calc(12px + var(--sl));top:calc(10px + var(--st));display:flex;gap:8px;align-items:center;max-width:calc(100% - 250px)}
+#dhead>*{pointer-events:auto}#dname{background:#10343ad9;border-radius:22px;padding:0 16px;height:44px;line-height:44px;font-weight:700;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cap{position:absolute;left:calc(12px + var(--sl));top:calc(62px + var(--st));max-width:min(400px,46vw);background:#10343ad9;border-radius:14px;padding:8px 14px;font-size:17px;font-weight:600;line-height:1.3}
+#cap small{display:block;font-size:14px;font-weight:500;opacity:.85}
+#pip{position:absolute;right:calc(12px + var(--sr));top:calc(62px + var(--st));width:clamp(150px,25vw,300px);aspect-ratio:16/9;border:2px solid var(--ink);border-radius:0;background:none;padding:0;pointer-events:auto}
+#pip span{position:absolute;left:0;bottom:0;background:#10343ad9;padding:1px 8px;font-size:14px;font-weight:600}
+.gim{position:absolute;bottom:calc(10px + var(--sb));width:132px;text-align:center;background:#10343ad9;border-radius:16px;padding:6px 6px 5px;font-size:15px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.gim canvas{display:block;width:120px;height:120px}#g0{left:calc(10px + var(--sl))}#g1{right:calc(10px + var(--sr))}
+.gim div{white-space:nowrap;height:18px;margin-top:3px}
+#ctl{position:absolute;left:calc(152px + var(--sl));right:calc(152px + var(--sr));bottom:calc(10px + var(--sb));max-width:640px;margin:auto;background:#10343ad9;border-radius:16px;padding:8px 10px;pointer-events:auto;display:grid;gap:6px}
+#tl{width:100%;height:42px;display:block;touch-action:none;cursor:pointer;border-radius:8px}
+.cr{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:nowrap}
+.cr button{height:44px;min-width:44px;border:0;border-radius:10px;background:var(--mid);font-weight:700;padding:0 8px;flex:1 1 auto}
+.cr button[aria-pressed=true]{background:var(--sun);color:#2a1a02}#play{background:var(--hot);color:#2a1002;flex:1.6 1 auto;min-width:68px}
+#cams{position:absolute;z-index:2;right:calc(12px + var(--sr));top:calc(62px + var(--st));display:grid;grid-template-columns:1fr 1fr;gap:6px;width:200px;padding:8px;background:#10343af2;border-radius:16px;pointer-events:auto}
+#cams button{height:44px;border:0;border-radius:10px;background:var(--mid);font-weight:700}#cams button[data-v=reset]{grid-column:span 2}
+@media(min-width:1100px) and (min-height:640px){.gim{width:212px;font-size:18px}.gim canvas{width:200px;height:200px}.gim div{height:24px}#ctl{left:240px;right:240px;max-width:820px}#tl{height:64px}#cap{font-size:21px;max-width:480px}#cap small{font-size:16px}#pip{width:360px}}
+/* settings */
+#set>div{max-width:680px;margin:auto;display:grid;gap:14px}#set header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;min-height:44px}.row output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}input[type=checkbox]{width:26px;height:26px;accent-color:var(--hot)}
+select{font-size:16px;height:44px;background:var(--mid);border:0;border-radius:10px;padding:0 10px}meter{width:100%;height:14px}
+.ax{display:grid;grid-template-columns:5em minmax(0,7em) auto minmax(0,1fr);gap:10px;align-items:center}.ax label{display:flex;align-items:center;gap:6px}
+@media(max-width:620px){#cams{top:calc(114px + var(--st))}#times{margin-top:54px}#ctl{left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(172px + var(--sb))}#dhead{max-width:calc(100% - 24px)}#demo .btns{top:calc(62px + var(--st))}#cap{top:calc(114px + var(--st));max-width:calc(100% - 190px);font-size:16px}#pip{top:calc(114px + var(--st))}.cr button{padding:0 4px}}
+@media(max-height:430px){.gim canvas{width:112px;height:112px}.gim{width:124px}#ctl{left:calc(142px + var(--sl));right:calc(142px + var(--sr));padding:6px 8px;gap:4px}#tl{height:34px}#pip{width:clamp(150px,23vw,240px)}}
 </style>
 </head>
 <body>
@@ -62,74 +73,84 @@ meter{width:100%;height:14px}
 <div class="stick" id="sl" hidden><i></i></div><div class="stick" id="sr" hidden><i></i></div>
 <div id="hud" hidden>
   <div id="times"><b id="tnow">0.00</b><span id="tbest">No lap yet</span><br><span id="tnext"></span></div>
-  <div id="btns"><button id="breset">Restart</button><button id="bview">View</button><button id="bset">Settings</button></div>
-  <div id="say" role="status"></div>
-  <div id="spd"></div>
+  <div class="btns"><button class="chip" id="bexit">Back</button><button class="chip" id="breset">Restart</button><button class="chip" id="bview">View</button><button class="chip" id="bset">Settings</button></div>
+  <div id="say" role="status"></div><div id="spd"></div>
 </div>
-<div id="start">
-  <h1>Living room laps</h1>
-  <p id="how">Left thumb: height and turning. Right thumb: forward, back and sideways. Hold the phone sideways.</p>
-  <div id="modes">
-    <button id="m0"><b>Hover</b>Holds its height and levels itself</button>
-    <button id="m1"><b>Level</b>Levels itself, you hold the throttle</button>
-    <button id="m2"><b>Acro</b>No help, full flips and rolls</button>
-  </div>
+<div id="demo" hidden>
+  <div id="dhead"><button class="chip" id="dback">List</button><div id="dname"></div></div>
+  <div class="btns"><button class="chip" id="dcam" aria-expanded="false">Camera</button><button class="chip" id="dnext">Next move</button><button class="chip" id="dtry">Your turn</button></div>
+  <div id="cap"><span id="captx"></span><small id="tip"></small></div>
+  <div id="cams" hidden><button data-z=".8">Closer</button><button data-z="1.25">Farther</button><button data-v="side">Side</button><button data-v="back">Behind</button><button data-v="top">Top</button><button data-v="pilot">Pilot</button><button data-v="reset">Reset</button></div>
+  <button id="pip" aria-label="Swap the two views"><span id="piptx">Pilot view</span></button>
+  <div class="gim" id="g0"><canvas width="240" height="240" id="gc0"></canvas><div id="gt0"></div></div>
+  <div class="gim" id="g1"><canvas width="240" height="240" id="gc1"></canvas><div id="gt1"></div></div>
+  <div id="ctl"><canvas id="tl" role="slider" aria-label="Position in the move" tabindex="0"></canvas>
+    <div class="cr"><button id="sprev" aria-label="Previous step">◀</button><button id="play">Pause</button><button id="snext" aria-label="Next step">▶</button><button data-s="1">1×</button><button data-s=".5">½</button><button data-s=".25">¼</button><button data-s=".1">⅒</button></div></div>
+</div>
+<div id="menu"><div>
+  <h1>Whoop trick trainer</h1>
+  <p id="how">Pick a move. Watch the drone and both sticks, slow it down, then try it. Drag to turn the camera. Pinch or scroll to zoom.</p>
+  <div id="list"></div>
+  <div class="lv">Just fly</div>
+  <div class="free"><button class="b" id="m0">Living room laps</button><button class="b" id="m1">Empty hall</button><button class="b" id="mset">Settings</button></div>
   <p id="padmsg" hidden></p>
-</div>
+</div></div>
 <div id="set" hidden><div>
-  <header><h2>Settings</h2><button class="b" id="bclose">Back to flying</button></header>
-  <label class="row"><span>Flying mode</span><select id="mode"><option value="0">Hover</option><option value="1">Level</option><option value="2">Acro</option></select></label>
+  <header><h2>Settings</h2><button class="b" id="bclose">Done</button></header>
+  <label class="row"><span>Sound volume</span><input type="range" id="s-vol" min="0" max="100" step="1"><output id="o-vol"></output></label>
+  <label class="row"><span>Flying mode</span><select id="mode"><option value="0">Hover (easiest)</option><option value="1">Level</option><option value="2">Acro (needed for tricks)</option></select></label>
+  <h3>How your drone flies</h3>
+  <p>These change your own flying. The demos always use the standard drone.</p>
   <div id="sliders"></div>
   <label class="row"><span>Prop wash</span><input type="checkbox" id="wash"></label>
-  <label class="row"><span>Motor sound</span><input type="checkbox" id="snd"></label>
   <button class="b" id="bdef">Put settings back to normal</button>
   <h3>Radio or gamepad</h3>
   <p id="gpinfo">None found. Connect it, then move a stick.</p>
   <div id="gpmap" hidden></div>
 </div></div>
-
 <script>
 /* ---------- Flight model: our own equations, numbers from 02-physics-spec.md ---------- */
 /* World: x right, y up, -z forward. Metres, seconds, kilograms. 500 steps a second. */
-const G=9.81,DT=1/500,MASS=.025,IX=6.5e-6,IY=1.2e-5,IZ=6.5e-6,PR=.0155;
-const DEF={thrust:5.95,lin:.14,drag:1,lag:25,centre:70,max:580,yaw:500,tmid:35,tend:70,texpo:55,tilt:30,wash:false,snd:true,mode:0};
+const G=9.81,DT=1/500,MASS=.025,IX=9.7e-6,IY=1.46e-5,IZ=7.7e-6,PR=.0155;
+const DEF={thrust:5.95,lin:.25,drag:1,lag:28,centre:70,max:580,yaw:500,tmid:35,tend:70,texpo:55,tilt:30,wash:false,snd:true,mode:0};
 let T={...DEF};
 const clamp=(x,a,b)=>x<a?a:x>b?b:x;
 const rate=(s,c,m)=>s*c+Math.max(0,m-c)*Math.abs(s)*s;
-const curve=n=>T.lin*n+(1-T.lin)*n*n;
-const invCurve=c=>{const l=T.lin,k=1-l;return k<1e-4?c:(-l+Math.sqrt(l*l+4*k*Math.max(0,c)))/(2*k)};
-function thrCurve(s){ // stick 0..1 -> motor command, mid / end / expo like the pilot's radio setup
-  const x=2*s-1,e=T.texpo/100,m=T.tmid/100,t=T.tend/100,k=1-e+e*x*x;return m+(x<0?m:t-m)*x*k}
-const newDrone=(p,yaw)=>({p:[...p],v:[0,0,0],q:[0,Math.sin(yaw/2),0,Math.cos(yaw/2)],w:[0,0,0],n:0,hit:0,h:1,dead:0,flip:0,k:0,ph:0});
+const curve=(n,S=T)=>S.lin*n+(1-S.lin)*n*n;
+const invCurve=(c,S=T)=>{const l=S.lin,k=1-l;return k<1e-4?c:(-l+Math.sqrt(l*l+4*k*Math.max(0,c)))/(2*k)};
+function thrCurve(s,S=T){ // stick 0..1 -> motor command, mid / end / expo like the pilot's radio setup
+  const x=2*s-1,e=S.texpo/100,m=S.tmid/100,t=S.tend/100,k=1-e+e*x*x;return m+(x<0?m:t-m)*x*k}
+const HOV=S=>{const k=S.thrust+","+S.lin;if(HOV.k!=k){HOV.k=k;HOV.v=invCurve(1/S.thrust,S)}return HOV.v}; // throttle share that hovers
+const newDrone=(p,yaw)=>({p:[...p],v:[0,0,0],q:[0,Math.sin(yaw/2),0,Math.cos(yaw/2)],w:[0,0,0],n:0,hit:0,h:1,dead:0,flip:0,k:0,ph:0,sit:1,touch:false});
 function rot(q,x,y,z){const[a,b,c,w]=q,tx=2*(b*z-c*y),ty=2*(c*x-a*z),tz=2*(a*y-b*x);return[x+w*tx+b*tz-c*ty,y+w*ty+c*tx-a*tz,z+w*tz+a*ty-b*tx]}
 function unrot(q,x,y,z){return rot([-q[0],-q[1],-q[2],q[3]],x,y,z)}
 const BALLS=[[.023,0,.023,.019],[-.023,0,.023,.019],[.023,0,-.023,.019],[-.023,0,-.023,.019],[0,.014,0,.014],[0,-.009,0,.009]];
 /* stick: {t:0..1, y,p,r:-1..1}  y=yaw right, p=forward, r=right */
-function stepDrone(d,s,boxes,cast){
-  const q=d.q,v=d.v,w=d.w,A=T.thrust*G,U=rot(q,0,1,0);
-  let wx,wy=-rate(s.y,T.mode==2?T.centre:60,T.mode==2?T.yaw:260)*Math.PI/180,wz,cmd;
-  if(T.mode==2){wx=-rate(s.p,T.centre,T.max)*Math.PI/180;wz=-rate(s.r,T.centre,T.max)*Math.PI/180}
+function stepDrone(d,s,boxes,cast,S=T){
+  const q=d.q,v=d.v,w=d.w,A=S.thrust*G,U=rot(q,0,1,0);
+  let wx,wy=-rate(s.y,S.mode==2?S.centre:60,S.mode==2?S.yaw:260)*Math.PI/180,wz,cmd;
+  if(S.mode==2){wx=-rate(s.p,S.centre,S.max)*Math.PI/180;wz=-rate(s.r,S.centre,S.max)*Math.PI/180}
   else{ // self-levelling: turn the shortest way to the tilt the stick asks for
     const f=rot(q,0,0,-1);let fx=f[0],fz=f[2];if(U[1]<.1){fx+=U[0];fz+=U[2]}
     const l=Math.hypot(fx,fz)||1;fx/=l;fz/=l;
-    const lim=T.mode==0?28:55,a=Math.tan(s.p*lim*Math.PI/180),b=Math.tan(s.r*lim*Math.PI/180);
+    const lim=S.mode==0?28:55,a=Math.tan(s.p*lim*Math.PI/180),b=Math.tan(s.r*lim*Math.PI/180);
     let gx=fx*a-fz*b,gz=fz*a+fx*b;const g=Math.hypot(gx,1,gz),e=unrot(q,gx/g,1/g,gz/g);
     const L=Math.hypot(e[0],e[2]),an=Math.atan2(L,e[1]),k=L>1e-6?Math.min(an*11,8)/L:0;
     wx=e[2]*k;wz=-e[0]*k}
-  if(T.mode==0){const c=(s.t-.5)*2,vt=Math.abs(c)<.06?0:c*2.4;
-    cmd=U[1]>.2?invCurve(clamp((G+5*(vt-v[1]))/(Math.max(U[1],.5)*A),0,1)):.1}
-  else cmd=thrCurve(s.t);
+  if(S.mode==0){const c=(s.t-.5)*2,vt=Math.abs(c)<.06?0:c*2.4;
+    if(c>0)d.sit=0;else if(d.touch&&c<=0&&Math.abs(v[1])<.1)d.sit=1;cmd=d.sit?0:U[1]>.2?invCurve(clamp((G+5*(vt-v[1]))/(Math.max(U[1],.5)*A),0,1),S):.1}
+  else cmd=thrCurve(s.t,S);
   cmd=d.dead>0?0:clamp(cmd,.04,1);
-  d.n+=(cmd-d.n)*(1-Math.exp(-DT/(T.lag/1000)));
+  d.n+=(cmd-d.n)*(1-Math.exp(-DT/(S.lag*(cmd<d.n?1.4:1)/1000))); // motors slow down later than they speed up
   if(d.dead<=0){const lim=(250+2200*d.n)*DT,kr=1-Math.exp(-DT/.018),f=x=>clamp(x,-lim,lim);
     w[0]+=f((wx-w[0])*kr);w[1]+=f((wy-w[1])*kr)*.7;w[2]+=f((wz-w[2])*kr)}
   const va=v[0]*U[0]+v[1]*U[1]+v[2]*U[2],lx=v[0]-va*U[0],ly=v[1]-va*U[1],lz=v[2]-va*U[2],sl=Math.hypot(lx,ly,lz);
-  let c=curve(d.n);
+  let c=curve(d.n,S);
   if(d.k++%8==0)d.h=cast(d.p[0],d.p[1],d.p[2],.3);
   if(U[1]>.5&&d.h<.1){const h=Math.max(d.h,PR*.6),r=PR/(4*h);c*=1+Math.min(.15,2*(1/(1-r*r)-1))}
-  if(T.wash&&d.n>.1){const s=clamp(1-Math.abs(-va-5.8)/2.9,0,1);if(s>0){c*=1-.2*s;d.ph+=DT;
+  if(S.wash&&d.n>.1){const s=clamp(1-Math.abs(-va-5.8)/2.9,0,1);if(s>0){c*=1-.2*s;d.ph+=DT;
     const z=s*500*DT;w[0]+=z*Math.sin(d.ph*97)*Math.sin(d.ph*41);w[2]+=z*Math.sin(d.ph*83+1)*Math.sin(d.ph*37)}}
-  const F=A*(c-.026*va*Math.sqrt(c))-T.drag*(.5*va+.068*Math.abs(va)*va),k=T.drag*(.2+.115*sl);
+  const F=A*(c-.026*va*Math.sqrt(c))-S.drag*(.5*va+.068*Math.abs(va)*va),k=S.drag*(.7*d.n/HOV(S)+.047*sl); // sideways drag grows with prop speed (rotor drag) plus body and duct drag
   v[0]+=(F*U[0]-k*lx)*DT;v[1]+=(F*U[1]-k*ly-G)*DT;v[2]+=(F*U[2]-k*lz)*DT;
   for(let i=0;i<3;i++)d.p[i]+=v[i]*DT;
   const h=DT/2,[a,b,e,o]=q;
@@ -160,8 +181,222 @@ function hitBox(d,s,a,b){
   const tx=u[0]-vn*nx,ty=u[1]-vn*ny,tz=u[2]-vn*nz,tl=Math.hypot(tx,ty,tz);
   if(tl>1e-5)push(-tx/tl,-ty/tl,-tz/tl,m=>Math.min(.4*j,tl*m));
 }
-</script>
 
+function ray(ox,oy,oz,dx,dy,dz,max,list,out){let best=max,hit=null;
+  for(const B of list){const a=B.a,b=B.b;let t0=0,t1=best;
+    let i=1/dx,p=(a[0]-ox)*i,q=(b[0]-ox)*i;if(p>q){const s=p;p=q;q=s}if(p>t0)t0=p;if(q<t1)t1=q;if(t0>t1)continue;
+    i=1/dy;p=(a[1]-oy)*i;q=(b[1]-oy)*i;if(p>q){const s=p;p=q;q=s}if(p>t0)t0=p;if(q<t1)t1=q;if(t0>t1)continue;
+    i=1/dz;p=(a[2]-oz)*i;q=(b[2]-oz)*i;if(p>q){const s=p;p=q;q=s}if(p>t0)t0=p;if(q<t1)t1=q;if(t0>t1)continue;
+    if(!out)return 0;best=t0;hit=B}
+  if(out)out.b=hit;return best}
+const HO={},makeCast=list=>(x,y,z,max)=>ray(x+1e-6,y,z+1e-6,1e-7,-1,1e-7,max,list,HO);
+</script>
+<script>
+/* ---------- The pilot: works out stick positions and flies them through the real flight model ----------
+   Nothing is animated by hand. Every demo is: pilot decides -> sticks move -> the same physics you fly with reacts.
+   Angles on the loop plane: 0 under the bar, 90 far side, 180 on top, 270 near side. Flying starts towards -z. */
+const V3={add:(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],x:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len:a=>Math.hypot(a[0],a[1],a[2]),norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}};
+const RADS=Math.PI/180,dirOf=h=>[-Math.sin(h*RADS),0,-Math.cos(h*RADS)]; // heading in degrees, left is positive
+function quatOf(r,u,f){ // from right, up, forward vectors
+  const m00=r[0],m10=r[1],m20=r[2],m01=u[0],m11=u[1],m21=u[2],m02=-f[0],m12=-f[1],m22=-f[2],t=m00+m11+m22;let x,y,z,w,s;
+  if(t>0){s=.5/Math.sqrt(t+1);w=.25/s;x=(m21-m12)*s;y=(m02-m20)*s;z=(m10-m01)*s}
+  else if(m00>m11&&m00>m22){s=2*Math.sqrt(1+m00-m11-m22);w=(m21-m12)/s;x=.25*s;y=(m01+m10)/s;z=(m02+m20)/s}
+  else if(m11>m22){s=2*Math.sqrt(1+m11-m00-m22);w=(m02-m20)/s;x=(m01+m10)/s;y=.25*s;z=(m12+m21)/s}
+  else{s=2*Math.sqrt(1+m22-m00-m11);w=(m10-m01)/s;x=(m02+m20)/s;y=(m12+m21)/s;z=.25*s}
+  return[x,y,z,w]}
+const qmul=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+const qvec=q=>{let[x,y,z,w]=q;if(w<0){x=-x;y=-y;z=-z;w=-w}const s=Math.hypot(x,y,z),a=2*Math.atan2(s,w),k=s>1e-9?a/s:2;return[x*k,y*k,z*k]};
+const invRate=(w,c,m)=>{const a=Math.abs(w),k=Math.max(1e-6,m-c);return clamp(Math.sign(w)*(-c+Math.sqrt(c*c+4*k*a))/(2*k),-1,1)};
+function invThr(S,c){let a=0,b=1;if(c<=thrCurve(0,S))return 0;if(c>=thrCurve(1,S))return 1;for(let i=0;i<18;i++){const m=(a+b)/2;thrCurve(m,S)<c?a=m:b=m}return(a+b)/2}
+class Pilot{
+  constructor(S,boxes,o={}){this.S=S;this.boxes=boxes;this.cast=makeCast(boxes);this.h=o.head||0;this.d=newDrone(o.p||[0,1,0],this.h*RADS);this.d.v=[...(o.v||[0,0,0])];
+    this.air=!o.ground;if(this.air)this.d.n=invCurve(1/S.thrust,S);this.s={t:this.air?invThr(S,this.d.n):0,y:0,p:0,r:0};this.t=0;this.F=[];this.caps=[];this.gq=null;this.ff=[0,0,0];this.hits=[];this.k=0;this.bar=o.bar||[1.75,0];this.R=o.R||.85}
+  say(t){this.caps.push([this.t,t]);return this}
+  get p(){return this.d.p} get v(){return this.d.v} get U(){return rot(this.d.q,0,1,0)} get f(){return rot(this.d.q,0,0,-1)}
+  put(t,y,p,r){const s=this.s,k=1-Math.exp(-DT/.02);s.t+=(clamp(t,0,1)-s.t)*k;s.y+=(clamp(y,-1,1)-s.y)*k;s.p+=(clamp(p,-1,1)-s.p)*k;s.r+=(clamp(r,-1,1)-s.r)*k;
+    stepDrone(this.d,s,this.boxes,this.cast,this.S);if(this.d.hit>.15)this.hits.push([+this.t.toFixed(2),+this.d.hit.toFixed(2)]);
+    if(this.k++%5==0){const d=this.d;this.F.push([...d.p,...d.q,s.t,s.y,s.p,s.r,d.n,V3.len(d.v),d.hit]);d.hit=0}
+    this.t+=DT;if(this.t>40)throw Error('too long')}
+  /* point the thrust along F (acceleration, gravity included) with a given right or forward direction */
+  aim(F,o){const S=this.S,d=this.d,U=V3.norm(o.U||F);let r=o.r?V3.norm(V3.add(o.r,U,-V3.dot(o.r,U))):V3.norm(V3.x(o.f,U));const f=V3.x(U,r),g=quatOf(r,U,f);
+    if(this.gq){const dq=qvec(qmul([-this.gq[0],-this.gq[1],-this.gq[2],this.gq[3]],g));const a=.06;for(let i=0;i<3;i++)this.ff[i]+=(clamp(dq[i]/DT,-12,12)-this.ff[i])*a}this.gq=g;
+    const e=qvec(qmul([-d.q[0],-d.q[1],-d.q[2],d.q[3]],g)),K=o.k||11,lim=o.lim||9.4;let w=[0,1,2].map(i=>clamp(e[i]*K*(i==1?.8:1)+this.ff[i]*.9,-lim,lim));
+    const u=this.U,va=V3.dot(d.v,u);let A=V3.dot(F,u)+S.drag*(.5*va+.068*Math.abs(va)*va),c=clamp(A/(S.thrust*G),0,1);c=clamp(c+.026*va*Math.sqrt(c),0,1);
+    this.put(o.thr??invThr(S,invCurve(c,S)),o.ys?o.ys*Math.max(0,-o.ys*invRate(w[1]/RADS,S.centre,S.yaw)):-invRate(w[1]/RADS,S.centre,S.yaw),-invRate(w[0]/RADS,S.centre,S.max),-invRate(w[2]/RADS,S.centre,S.max))}
+  reset(){this.gq=null;this.ff=[0,0,0]}
+  climb(y,o={}){const e=y-this.p[1];return clamp((o.ky||9)*e-(o.dy||5.5)*this.v[1],-7,20)}
+  run(T,fn,until){this.reset();const t0=this.t;let first=true;while(this.t-t0<T){const u=this.t-t0;if(until&&!first&&until(u))break;first=false;fn(u)}return this}
+  /* fly at a chosen velocity. vel: {head,v} or [vx,vz]; the nose points along nose (degrees) */
+  cruise(o){const T=o.T??3,y=()=>typeof o.y=='function'?o.y():o.y??this.y0;this.y0=o.y??this.p[1];if(o.nose!=null)this.h=o.nose;const D0=dirOf(o.head??this.h),w=o.vel?[o.vel[0],0,o.vel[1]]:[D0[0]*(o.v||0),0,D0[2]*(o.v||0)],c=[this.v[0],0,this.v[2]],acc=o.acc||7;
+    return this.run(T,u=>{for(const i of[0,2]){const e=w[i]-c[i];c[i]+=clamp(e,-acc*DT,acc*DT)}
+      const v=this.v,a=[clamp(3.4*(c[0]-v[0])+.7*v[0]+.9*(Math.abs(w[0]-c[0])>.05?Math.sign(w[0]-c[0])*acc*.8:0),-14,14),0,clamp(3.4*(c[2]-v[2])+.7*v[2]+.9*(Math.abs(w[2]-c[2])>.05?Math.sign(w[2]-c[2])*acc*.8:0),-14,14)];
+      if(o.x!=null)a[0]+=clamp(4*(o.x-this.p[0]),-3,3);if(o.z!=null)a[2]+=clamp(4*(o.z-this.p[2]),-3,3);
+      this.aim([a[0],Math.max(1.5,G+this.climb(y())),a[2]],{f:dirOf(this.h)})},o.until)}
+  /* hold a lean, the way a thumb does: pitch and roll in degrees, heading free to move. Momentum does the rest. */
+  lean(o){const h0=this.h,T=o.T??1;this.y0=o.y??this.p[1];
+    return this.run(T,u=>{const ease=clamp(u/(o.ease||.16),0,1);if(o.turn){const x=clamp(u/(o.tt||T),0,1),e=Math.max(0,x-.75);this.h=h0+o.turn*8/7*(x-2*e*e)}const q=o.ramp===false?1:ease;
+      const f=dirOf(this.h),r=[-f[2],0,f[0]],a=Math.tan((o.p||0)*RADS*q),b=Math.tan((o.r||0)*RADS*q),U=[f[0]*a+r[0]*b,1,f[2]*a+r[2]*b],n=(G+this.climb(o.y==null?this.y0:o.y))/1;
+      this.aim([U[0]*n,Math.max(1.5,n),U[2]*n],{f,U,thr:o.thr,k:o.k,ys:o.turn&&u<(o.tt||T)?-Math.sign(o.turn):0})},o.until)}
+  /* follow a curve in space. fn(u) gives a place at u seconds; nose(u) gives the heading or a forward vector */
+  path(T,fn,o={}){const e=.004,nz=o.nose;const off=V3.add(this.p,fn(0),-1),v0=V3.add(fn(e),fn(0),-1).map(x=>x/e),dv=V3.add(this.v,v0,-1);
+    return this.run(T,u=>{const a=fn(u-e),b=fn(u),c=fn(u+e),v=c.map((x,i)=>(x-a[i])/(2*e)),ac=c.map((x,i)=>(x-2*b[i]+a[i])/(e*e)),k=Math.exp(-u*5); // start error fades out
+      const pr=b.map((x,i)=>x+(off[i]+(dv[i]+off[i]*5)*u)*k),m=v.map((x,i)=>x+(dv[i]-5*(dv[i]+off[i]*5)*u)*k),F=[0,1,2].map(i=>clamp(ac[i],-26,26)+(o.kp??16)*(pr[i]-this.p[i])+(o.kd??6.5)*(m[i]-this.v[i])+.7*m[i]);F[1]+=G;
+      let n=typeof nz=='function'?nz(u,this):nz??this.h;if(typeof n=='number'){this.h=n;n=dirOf(n)}this.aim(F[1]<1&&!o.any?[F[0],1,F[2]]:F,{f:n,k:o.k})},o.until)}
+  /* full-stick turns with the throttle set by hand. r,p,y in degrees: right, forward, right-hand yaw are positive */
+  spin(o){const S=this.S,M=o.mag||.97,ax=[['p',0,o.p||0],['y',1,o.y||0],['r',2,o.r||0]],got=[0,0,0],go=ax.map(a=>a[2]!=0);let thr=o.thr??0;const t0=this.t;
+    while(go.some(x=>x)&&this.t-t0<4){const s={p:0,y:0,r:0};for(const[k,i,deg]of ax)if(go[i]){const w=-this.d.w[i]/RADS*Math.sign(deg);got[i]+=w*DT;if(got[i]+w*.036>=Math.abs(deg))go[i]=false;else s[k]=Math.sign(deg)*(k=='y'?o.ymag||M:M)}
+      this.put(typeof thr=='function'?thr(this.t-t0):thr,s.y,s.p,s.r)}
+    const e=this.t;while(this.t-e<(o.settle??.05))this.put(typeof thr=='function'?thr(this.t-t0):thr,0,0,0);this.h=Math.atan2(-this.f[0],-this.f[2])/RADS;return this}
+  /* keep the wings where they are and punch until climbing at vy */
+  pop(vy,o={}){const f=V3.norm([this.f[0],0,this.f[2]]),a=Math.tan((o.p||0)*RADS),U=V3.norm([f[0]*a,1,f[2]*a]);this.reset();const t0=this.t;
+    while(this.v[1]<vy&&this.t-t0<1)this.aim([U[0]*40,U[1]*40,U[2]*40],{f,U,thr:o.thr??1});return this}
+  wait(T,thr=0,o={}){const t0=this.t;while(this.t-t0<T&&!(o.until&&o.until()))this.put(thr,0,0,0);return this}
+  ang(){return Math.atan2(-(this.p[2]-this.bar[1]),-(this.p[1]-this.bar[0]))/RADS}
+  /* carve round the bar with the thrust pointing at it. s=1: under, far side, over. s=-1: the other way. side: +1 wings as at the start, -1 rolled over */
+  arc(o){const s=o.s,R=o.R||this.R,ve=o.v||3.6,side=o.side||1,c=this.bar;this.reset();let last=this.ang(),tot=(last+360)%360,t0=this.t;if(s>0&&tot>300)tot-=360;
+    while((s>0?tot<o.to:tot>o.to)&&this.t-t0<4){const a=this.ang();let da=a-last;if(da>180)da-=360;if(da<-180)da+=360;tot+=da;last=a;
+      const ry=this.p[1]-c[0],rz=this.p[2]-c[1],L=Math.hypot(ry,rz)||1,iy=-ry/L,iz=-rz/L,A=a*RADS,ty=Math.sin(A)*s,tz=-Math.cos(A)*s,v=this.v,vt=v[1]*ty+v[2]*tz,vo=-(v[1]*iy+v[2]*iz);
+      const vr=typeof ve=='function'?ve(tot):ve,ar=Math.max(vt*vt,vr*vr*.35)/L+clamp(14*(L-R),-9,9)+5*vo,at=clamp(5*(vr-vt),-12,12);
+      const F=[-7*(this.p[0]-(o.x||0))-4*v[0],iy*ar+ty*at+G+.3*v[1],iz*ar+tz*at+.3*v[2]],inn=F[1]*iy+F[2]*iz,add=Math.max(0,(o.min??5)-inn),Ug=[F[0]*.5,F[1]+iy*add,F[2]+iz*add];
+      this.aim(F,o.f?{U:Ug,f:o.f,k:o.k||13}:{U:Ug,r:[side,0,0],k:o.k||13})}this.h=Math.atan2(-this.f[0],-this.f[2])/RADS;return this}
+  sarc(o){return this.arc({s:1,v:3.7,f:[1,0,0],...o})}
+  /* banked turn: roll and yaw together, speed and height held. deg left is positive */
+  bank(o){const sg=Math.sign(o.deg),h0=this.h,y=o.y??this.p[1],w=o.v/o.R,all=Math.abs(o.deg),lag=[];let c=0,W=0;
+    return this.run(9,u=>{const left=all-c,want=Math.min(w,Math.sqrt(Math.max(0,2*left*RADS*w/.26))+.12);if(o.out&&want<w&&u>.1){this.say(o.out);o.out=0}W+=clamp(want-W,-w*DT/.2,w*DT/.24);c=Math.min(all,c+W/RADS*DT);lag.push(c);this.h=h0+sg*(lag[lag.length-36]||0); // the nose follows the roll a moment later
+      const q=dirOf(h0+sg*c),L=[q[2],0,-q[0]],v=this.v,vf=V3.dot(v,q),vs=V3.dot(v,L),n=sg*o.v*W-3.5*vs,a=3.5*(o.v-vf)+.75*o.v;this.aim([q[0]*a+L[0]*n,G+this.climb(y),q[2]*a+L[2]*n],{f:dirOf(this.h),ys:-sg})},()=>(lag[lag.length-36]||0)>=all-.5)}
+  /* pull out of a dive towards heading nose, level at height y */
+  arcout(o){const f=dirOf(o.nose),r0=V3.x(f,[0,1,0]),sd=o.side||1;this.h=o.nose;
+    return this.run(3,u=>{const v=this.v,h=V3.dot(v,f),sp=Math.hypot(h,v[1])||1,R=clamp((this.p[1]-o.y)/(1+Math.min(0,v[1])/sp*0),.35,o.R),n=[f[0]*-v[1]/sp,h/sp,f[2]*-v[1]/sp],a=sp*sp/R;
+      this.aim([n[0]*a+f[0]*2,n[1]*a+G,n[2]*a+f[2]*2],{r:r0.map(x=>x*sd),k:14})},()=>this.v[1]>-.25)}
+  /* throw: thrust until the drone has this speed, then the next spin coasts */
+  toss(vy,vz){this.reset();const t0=this.t;while(this.t-t0<1&&(vy-this.v[1]>.12||Math.abs(vz-this.v[2])>.45)){const a=vy-this.v[1],b=vz-this.v[2],T=Math.max(.06,Math.hypot(a,b)/19),e=.03;this.aim([-3*this.v[0],a/T+G+e,b/T],{r:[1,0,0],k:13})}return this}
+  /* pitch back until the thrust line is b degrees past upright (180 is upside down) */
+  tipTo(b){const u=this.U,now=Math.atan2(u[2],u[1])/RADS;return this.spin({p:-(b-now)})}
+  /* steady circle round the bar without going upside down */
+  circ(to,w){const c=this.bar,R=.8;let a0=this.ang();if(a0<-60)a0+=360;const fn=u=>{const a=a0*RADS+w*u;return[0,c[0]-R*Math.cos(a),c[1]-R*Math.sin(a)]};return this.path(9,fn,{nose:0,until:u=>a0+w*u/RADS>to})}
+  /* tilted orbit: thrust at the pole, nose up, so roll and yaw oppose each other */
+  trip(o){const R=.8,W=5.6;let a=Math.atan2(this.p[0],this.p[2]);if(a<0)a+=6.2832;const w0=Math.hypot(this.v[0],this.v[2])/R,y=this.p[1],T=o.turns*6.2832/W,ph=u=>{const b=Math.min(u,.5);return a+w0*b+(W-w0)*b*b+(u>.5?W*(u-.5):0)};const f0=this.f;
+    return this.path(T,u=>[R*Math.sin(ph(u)),y+.12*Math.min(1,u/.5),R*Math.cos(ph(u))],{any:1,nose:(u,P)=>{const k=clamp(Math.min(u/.4,(T-u)/.3),0,1),e=k*k*(3-2*k),v=V3.norm([P.v[0],0,P.v[2]]);return V3.norm([v[0]*(1-e),e+.001,v[2]*(1-e)])}})}
+}
+</script>
+<script>
+/* ---------- The moves, easiest first. Each one is a short list of pilot decisions ---------- */
+const HOTC=[1,.42,.12],LEAF=[.10,.33,.36],WOOD=[.62,.40,.22],PALE=[.9,.88,.83];
+const bx=(a,b,c=HOTC,m=0)=>({a,b,c,m});
+const HALL=[bx([-6,-.1,-7],[6,0,7],[.56,.37,.22],20),bx([-6,9,-7],[6,9.1,7],[.93,.90,.84]),bx([-6.1,0,-7],[-6,9,7],[.50,.66,.68],21),bx([6,0,-7],[6.1,9,7],[.50,.66,.68],21),bx([-6,0,7],[6,9,7.1],[.50,.66,.68],21),bx([-6,0,-7.1],[6,9,-7],[.50,.66,.68],21)];
+const pole=(x,z,h=3.6)=>[bx([x-.04,0,z-.04],[x+.04,h,z+.04],HOTC,11),bx([x-.16,0,z-.16],[x+.16,.02,z+.16],LEAF)];
+const barAt=y=>[bx([-1.1,y-.04,-.04],[1.1,y+.04,.04],HOTC,11),bx([-1.16,0,-.03],[-1.1,y+.04,.03],LEAF),bx([1.1,0,-.03],[1.16,y+.04,.03],LEAF),bx([-1.3,0,-.2],[-.96,.02,.2],LEAF),bx([.96,0,-.2],[1.3,.02,.2],LEAF)];
+const gapAt=(a,b,h)=>[bx([-.6,0,-.05],[-.11,h,.05],LEAF,21),bx([.11,0,-.05],[.6,h,.05],LEAF,21),bx([-.11,0,-.06],[.11,a,.06],HOTC,11),bx([-.11,b,-.06],[.11,h,.06],HOTC,11)];
+const SCENES={open:[],bar:barAt(1.75),barhigh:barAt(3.2),gap:gapAt(1.3,2.4,3),gaphigh:gapAt(4.3,6,6.5),
+  pole:pole(0,0),poles:[...pole(0,2,1.5),...pole(0,.4,1.5),...pole(0,-1.2,1.5),...pole(0,-2.8,1.5)],eight:[...pole(-1,0,1.5),...pole(1,0,1.5)],
+  wall:[bx([.6,0,-5.5],[.8,3.4,5.5],LEAF,21)],front:[bx([-2.4,0,-2.2],[2.4,3.4,-2],LEAF,21)],
+  tower:[bx([-.8,0,-.7],[.8,4.2,.7],LEAF,21),bx([-.84,4.2,-.74],[.84,4.26,.74],HOTC,11)],
+  ceiling:[bx([-.9,2.6,-1],[.9,2.68,.9],HOTC,11),...[-.9,.84].flatMap(x=>[-1,.84].map(z=>bx([x,0,z],[x+.06,2.6,z+.06],LEAF)))]};
+const LEVELS=['Basic moves','Beginner tricks','Next step','Intermediate','Advanced','Master'];
+const BY=1.75,HI=1.45,above=o=>({p:[0,BY+.62,3.4],v:[0,0,-2.4],...o}),low=o=>({p:[0,BY-.85,3.6],v:[0,0,-3],...o}),mid=(v=2.5,o)=>({p:[0,1.5,3],v:[0,0,-v],...o});
+/* shared pieces */
+const over=(P,v=2.2,z=.35,y=P.bar[0]+.6)=>P.say('Fly level over the bar').cruise({v,y,T:3,until:()=>P.p[2]<z});
+const under=(P,v=3.6,z=.25)=>P.say('Fly fast and level under the bar').cruise({v,y:P.bar[0]-.85,T:3,acc:9,until:()=>P.p[2]<z});
+const carveB=(P,side,by,o={})=>P.arc({s:-1,side,to:by,v:3.4,...o}),carveA=(P,side,by,o={})=>P.arc({s:1,side,to:by,v:3.7,...o});
+const away=(P,back)=>{P.say(back?'Level out and drift away backwards, bar in view':'Level out and fly away');const d=P.v[2]>0?180:0;P.cruise({head:d,nose:back?d-180:d,v:2.2,y:Math.max(.55,Math.min(P.p[1],1)),T:.9});
+  P.say('Lean against the drift to stop, then hover').cruise({head:d,nose:back?d-180:d,v:0,T:1})};
+const settle=(P,t='Catch it with throttle and level off')=>{const f=Math.min(0,P.v[1]);P.say(t).cruise({v:1.6,T:.9,y:Math.max(.7,P.p[1]-.1-f*f/30),acc:10});P.say('Lean back to stop').cruise({v:0,T:.9})};
+const loopUp=(P,by=150,o={})=>{under(P);P.say('Pull back and raise the throttle. Keep the bar above you');return carveA(P,1,by,o)};
+const mav=(P,to)=>{P.say('Throttle up and lean back. Stay upright and keep looking forward');P.circ(to,2.5)},mav2=P=>P.circ(330,2.5);
+const upright=(P,sg,nose,T=1.7)=>{ // from above the bar, drop down one side and pass underneath, staying upright
+  const p=[...P.p],v=[...P.v],yb=P.bar[0]-.85,ze=-sg*1.3,B=[p,V3.add(p,v,T/5),[0,p[1]-.25,sg*1.45],[0,yb+.15,sg*1.35],[0,yb,ze+sg*2.3*T/5],[0,yb,ze]],C=[1,5,10,10,5,1];
+  P.path(T,u=>{const t=Math.min(u/T,1.02),s=1-t;return[0,1,2].map(i=>B.reduce((a,b,j)=>a+b[i]*C[j]*s**(5-j)*t**j,0))},{nose})};
+const TR=[];const add=(lv,id,name,about,scene,start,fly,o={})=>{if(scene=='barhigh')start={...start,p:[start.p[0],start.p[1]+HI,start.p[2]],bar:[BY+HI,0],R:1};TR.push({lv,id,name,about,scene,start,fly,...o})};
+
+/* ===== 0. Basic moves ===== */
+add(0,'hover','Take off and hover','Get off the floor and stay at one height.','open',{p:[0,.021,0],ground:1},P=>{P.say('Left stick at the bottom: motors idle').wait(.5);P.say('Left stick: push up smoothly until it lifts');let y=.02;P.cruise({v:0,y:()=>y=Math.min(1,y+DT*.9),T:1.5,x:0,z:0});P.say('Ease back to the hover point and make tiny corrections').cruise({v:0,y:1,T:1.8,x:0,z:0});P.say('Lower it slowly to land').cruise({v:0,y:()=>y=Math.max(.0,y-DT*.5),T:2.9,x:0,z:0});P.say('Touchdown: throttle fully down').wait(.5)},{tip:'The throttle reacts late. Make a small change, wait, then correct.',az:35});
+add(0,'updown','Climb and drop','Change height without drifting.','open',{p:[0,1,0]},P=>{P.say('Left stick: a little above hover to climb').cruise({v:0,y:1,T:.4,x:0,z:0});P.lean({y:2.3,T:1.3});P.say('It keeps rising after you ease off. Ease off early').cruise({v:0,y:2.3,T:.7});P.say('Left stick: a little below hover to sink').lean({y:.8,T:1.3});P.say('Add throttle before you reach the height you want').cruise({v:0,y:.8,T:1})},{tip:'To stop a drop you need more than hover throttle for a moment.',az:35});
+add(0,'forward','Go forward and stop','Lean to speed up, lean back to stop.','open',{p:[0,1,2.4]},P=>{P.say('Hover').lean({T:.4});P.say('Right stick: a short push forward, then back to centre. The lean stays').lean({p:22,T:.75});P.say('Level again, and it still glides: that is momentum').lean({p:0,T:.9});P.say('Right stick: pull back to lean against the glide').lean({p:-22,T:1.5,until:()=>P.v[2]>-.38});P.say('Level just as it stops').lean({T:1})},{tip:'In Acro the stick sets how fast it turns, not how far it leans. Centre the stick and the lean holds.',az:60});
+add(0,'side','Slide sideways and stop','The same idea, using roll.','open',{p:[-1.6,1,0]},P=>{P.say('Hover').lean({T:.4});P.say('Right stick: tap right to lean right').lean({r:20,T:.7});P.say('Level again. It keeps sliding').lean({T:.8});P.say('Right stick: lean left to cancel the slide').lean({r:-20,T:1.5,until:()=>P.v[0]<.38});P.say('Level just as it stops').lean({T:1})},{tip:'Most of the stopping is done before it looks stopped.',az:15});
+add(0,'backward','Fly backwards','Lean back a little and hold height.','open',{p:[0,1.1,-1.6]},P=>{P.say('Hover').lean({T:.4});P.say('Right stick: tap back to lean back').lean({p:-14,T:1});P.say('Level and glide backwards').lean({T:.9});P.say('Right stick: lean forward to stop').lean({p:16,T:1.4,until:()=>P.v[2]<.34});P.say('Level off').lean({T:.9})},{tip:'You cannot see where you are going, so keep it slow.',az:60});
+add(0,'yaw','Turn on the spot','Point somewhere else without moving.','open',{p:[0,1,0]},P=>{P.say('Hover').lean({T:.4});P.say('Left stick: push right to turn right').lean({turn:-90,T:.9,tt:.6});P.say('Back to centre. It stops turning').lean({T:.6});P.say('Left stick: push left to turn back').lean({turn:90,T:.9,tt:.6});P.say('Hold the hover').lean({T:.7})},{tip:'Keep the throttle thumb level while it moves sideways.',az:35});
+add(0,'yawonly','Turn with yaw only','What goes wrong: it points the new way but keeps sliding the old way.','open',{p:[-1.2,1.1,3.6],v:[0,0,-3]},P=>{P.say('Flying forward').cruise({v:3,y:1.1,T:.4});P.say('Right stick: lean back to level, then leave it alone').lean({T:.3});P.say('Left stick only: turn right 90°').lean({turn:-90,T:.42,tt:.36});P.say('The nose turned, but momentum carries you sideways on the old path').lean({T:.8});P.say('Only leaning the new way changes the path').lean({p:16,T:.9});P.say('Stop').cruise({v:0,T:1.4})},{tip:'The fix is the next move: add roll, so thrust pulls it round the corner.',az:0,el:62,dist:2.5});
+add(0,'turn90','90° turn','A proper banked corner with no slide.','open',{p:[-1.2,1.1,3.4],v:[0,0,-3]},P=>{P.say('Fly forward').cruise({v:3,y:1.1,T:.5});P.say('Right stick: tap right to bank, then pull back a little to bring the nose round. Left stick: yaw right. Add throttle').bank({v:3,deg:-90,R:1.3,out:'Right stick: tap left to roll level. Centre the yaw, ease the throttle'});P.cruise({v:3,T:.7});P.say('Lean back to stop').cruise({v:0,T:1.2})},{tip:'Once banked, the roll stick goes back near the middle. Yaw and a little back stick do the rest.',az:0,el:62,dist:2.5});
+add(0,'turn180w','Wide 180° turn','Come back the way you came without stopping.','open',{p:[-1.2,1.1,2.6],v:[0,0,-3]},P=>{P.say('Fly forward').cruise({v:3,y:1.1,T:.5});P.say('Right stick: tap right to bank, then pull back a little to bring the nose round. Left stick: yaw right. Add throttle. Then hold it').bank({v:3,deg:-180,R:1.2,out:'Right stick: tap left to roll level. Centre the yaw, ease the throttle'});P.say('Fly back').cruise({v:3,T:.7});P.say('Stop').cruise({v:0,T:1.2})},{tip:'If you lose height in the turn, you need more throttle, not less bank.',az:0,el:62,dist:2.9});
+add(0,'turn180s','Stop, turn and go back','The safe 180° in a tight space.','open',{p:[0,1.1,2.6],v:[0,0,-2.4]},P=>{P.say('Fly forward').cruise({v:2.4,T:.4});P.say('Right stick: lean back to brake').lean({p:-24,T:1.5,until:()=>P.v[2]>-.4});P.say('Level. Now it is standing still').lean({T:.3});P.say('Left stick: yaw right 180°').lean({turn:-180,T:.7,tt:.55});P.say('Right stick: lean forward and go').lean({p:18,T:.7});P.say('Stop').cruise({v:0,T:1.4})},{tip:'Finish braking before you turn, or you will slide backwards.',az:60});
+add(0,'turn180q','Quick 180° and push back','Spin round while still moving, then use thrust to cancel the slide.','open',{p:[0,1.2,2.8],v:[0,0,-3.4]},P=>{P.say('Fly forward fast').cruise({v:3.4,T:.4});P.say('Level off and yaw right 180°. You now slide backwards').lean({turn:-180,T:.45,tt:.38});P.say('Right stick: lean forward and add throttle. Thrust fights the slide').lean({p:38,T:1.5,until:()=>P.v[2]>1.6});P.say('Ease the lean as you pick up speed').cruise({v:2.4,T:.6});P.say('Stop').cruise({v:0,T:1.2})},{tip:'The harder you lean, the more throttle you need to stay level.',az:60});
+add(0,'slalom','Slalom','Link left and right turns smoothly.','poles',{p:[0,1.1,4.4],v:[0,0,-2.6]},P=>{P.say('Roll and yaw right, then left, one smooth swing per pole');const f=u=>{const z=3.9-2.6*u,k=clamp((4.1-z)/1.2,0,1)*clamp((z+4.3)/1.2,0,1),e=k*k*(3-2*k);return[.5*e*Math.sin((z-2.8)*Math.PI/1.6)*-1,1.1,z]};P.cruise({v:2.6,T:.2});const z0=P.p[2]-3.9;P.path(3.2,u=>{const q=f(u-z0/2.6);return q},{nose:(u,P)=>Math.atan2(-P.v[0],-P.v[2])/RADS*.85});P.say('Stop').cruise({v:0,nose:0,head:0,T:1.2})},{tip:'Start leaning the other way as you pass each pole, not after.',az:28,el:42,dist:3});
+add(0,'eight','Figure eight','Left and right turns, over and over.','eight',{p:[0,1.1,1.9],v:[0,0,-2.5]},P=>{P.say('Cross the middle').cruise({v:2.5,T:3,until:()=>P.p[2]<.2});P.say('Roll and yaw right, round the first pole').bank({v:2.6,deg:-360,R:.95});P.say('Swap sides in the middle').bank({v:2.6,deg:360,R:.95});P.say('Roll level, then stop').cruise({v:2,T:.3}).cruise({v:0,T:1.1})},{tip:'Keep the same height and speed on both sides.',az:0,el:48,dist:2.9});
+
+/* ===== 1. Beginner tricks ===== */
+add(1,'yawspin','Yaw spin','A full 360° turn while you keep gliding.','open',mid(2),P=>{P.say('Glide forward, nearly level').cruise({v:2,T:.4});P.say('Left stick: full right, hold it').lean({turn:-360,T:.9,tt:.8,k:14});P.say('Centre the stick when you see where you started').cruise({v:2,T:.5});P.say('Stop').cruise({v:0,T:1})},{tip:'Be level first. Any lean turns the spin into a wobble.',az:60});
+const roll1=(n,vy)=>P=>{P.say('Throttle up for a moment to gain height').cruise({v:2.2,T:.3}).pop(vy);P.say('Throttle down. Right stick: full right'+(n>1?', and keep holding':'')).spin({r:360*n});settle(P)};
+add(1,'roll','Roll','One full turn sideways.','open',mid(),roll1(1,3.3),{tip:'The throttle hop comes first. Without it you sink through the roll.',az:60});
+add(1,'frontflip','Front flip','One full turn forward.','open',mid(1.4),P=>{P.say('Throttle up for a moment').cruise({v:1.4,T:.3}).pop(3.3);P.say('Throttle down. Right stick: full forward').spin({p:360});settle(P)},{tip:'Let go a little before level. It turns on for a moment.',az:75});
+add(1,'backflip','Back flip','One full turn backwards.','open',mid(1.4),P=>{P.say('Throttle up for a moment').cruise({v:1.4,T:.3}).pop(3.3);P.say('Throttle down. Right stick: full back').spin({p:-360});settle(P)},{tip:'Throttle stays down while you are upside down, or it drives you into the floor.',az:75});
+add(1,'dblroll','Double roll','Two rolls in one go.','open',mid(2.5,{p:[0,3,3]}),roll1(2,5.8),{tip:'You need a bigger hop: two rolls take over a second.',az:60});
+add(1,'dblflip','Double flip','Two flips in one go.','open',mid(1.2,{p:[0,3,3]}),P=>{P.say('A long throttle punch').cruise({v:1.2,T:.3}).pop(5.8);P.say('Throttle down. Right stick: full forward, keep holding').spin({p:720});settle(P)},{tip:'Count two horizons before you let go.',az:75});
+add(1,'invrewind','Inverted rewind','Half a roll, then straight back again.','open',mid(),P=>{P.say('Throttle up for a moment').cruise({v:2.2,T:.3}).pop(3.5);P.say('Throttle down. Right stick: full right, half a roll').spin({r:180});P.say('Right stick: full left, back the way you came').spin({r:-180});settle(P)},{tip:'Snap the stick across without resting in the middle.',az:60});
+add(1,'orbit','Orbit','Circle a pole and keep looking at it.','pole',{p:[1,1.4,3],v:[0,0,-2]},P=>{P.say('Come in beside the pole').cruise({v:2.2,T:3,until:()=>P.p[2]<.35});P.say('Roll left towards it and yaw left. The pole stays in the middle of your view');const w=2.3;let a=Math.atan2(P.p[0],P.p[2]);P.path(5.6,u=>{const k=a+w*(u-.25*(1-Math.exp(-u/.25)));return[1.02*Math.sin(k),1.4,1.02*Math.cos(k)]},{nose:(u,P)=>{const h=Math.atan2(P.p[0],P.p[2])/RADS;P.nh=P.nh==null?0:P.nh;let e=h-P.nh;e-=360*Math.round(e/360);P.nh+=clamp(e,-.55,.55);return P.nh}});P.say('Centre both sticks and level out').cruise({v:0,T:1.3})},{tip:'Yaw aims the camera. Roll keeps the circle tight.',az:0,el:42,dist:3});
+add(1,'knife','Knife edge','Turn on your side through a narrow gap.','gap',{p:[0,1.8,3.2],v:[0,0,-3.4]},P=>{P.say('Line up with the gap').cruise({v:3.6,y:1.77,x:0,T:3,until:()=>P.p[2]<1.05});P.say('A short throttle hop').pop(1.15);P.say('Throttle down. Right stick: full right, quarter roll').spin({r:90,settle:.05});P.say('Coast through on your side').wait(.3,0,{until:()=>P.p[2]<-.16});P.say('Right stick: full left, back to level').spin({r:-90});settle(P)},{tip:'On your side nothing holds you up, so hop first and go through fast.',az:48});
+add(1,'dive','Building dive','Climb over a tower and dive down the other side.','tower',{p:[0,2.2,3.6],v:[0,0,-1.5]},P=>{P.say('Throttle up to climb over').cruise({v:1.5,y:4.9,T:3,until:()=>P.p[2]<-.75});P.say('Throttle down. Right stick: forward until you look straight down').spin({p:88,mag:.85});P.say('Dive. Hands still').wait(1,0,{until:()=>P.p[1]<2.7});P.say('Right stick: pull back. Throttle up early').arcout({R:1.35,nose:0,y:.75});P.say('Level out').cruise({v:2.6,y:.7,head:0,nose:0,T:.5}).cruise({v:0,T:1.2})},{tip:'You fall faster than you think. Pull out at twice the height you want.',az:98,dist:3.4});
+add(1,'walltap','Wall tap','Kiss the wall with the belly and come off it.','front',{p:[0,1.9,2.4],v:[0,0,-2.2]},P=>{P.say('Fly at the wall').cruise({v:2.4,y:2,T:3,until:()=>P.p[2]<-.9});P.say('A small throttle hop').pop(1.3);P.say('Throttle down. Right stick: full back, quarter turn').spin({p:-88});P.say('The belly touches the wall').wait(.5,0,{until:()=>P.p[2]<-1.965||P.v[2]>-.1});P.wait(.04,.1);P.say('Right stick: forward to level. Throttle up').spin({p:80});P.cruise({head:180,nose:0,v:1.2,y:1.5,T:.9,acc:12});P.say('Stop').cruise({head:180,nose:0,v:0,T:1})},{tip:'Arrive slowly. It is a touch, not a hit.',az:75,big:1.3,dist:2});
+add(1,'wallride','Wall ride','Glide along a wall on your side.','wall',{p:[-.55,2.2,4],v:[0,0,-3.6]},P=>{P.say('Fly at the wall at a shallow angle').cruise({vel:[1.1,-3.6],y:2.2,nose:-12,T:3,until:()=>P.p[0]>.2});P.say('Hop a little').pop(2.3);P.say('Right stick: full left, belly to the wall. Throttle down').spin({r:-88});P.say('Ride the wall with almost no throttle').wait(.34,.0);P.say('Right stick: right to level. Throttle up').spin({r:86});P.h=0;P.cruise({vel:[-1,-2.4],nose:0,T:.8,acc:12});P.say('Stop').cruise({v:0,nose:0,T:1})},{tip:'Roll away from the wall so your belly faces it. Thrust would push you off.',az:-50,big:1.3,dist:2.4});
+add(1,'splits','Split S','Half a roll over the bar, then pull through underneath.','bar',above(),P=>{over(P);P.say('A small hop').pop(1.5);P.say('Throttle down. Right stick: full right, half a roll').spin({r:180});P.say('Right stick: pull back. Feed in throttle as the nose comes down');carveB(P,-1,22);away(P)},{tip:'Upside down with throttle on means flying at the floor. Wait until the nose drops.'});
+add(1,'maverick','Maverick loop','Circle up and over the bar while always looking forward.','bar',low({v:[0,0,-2]}),P=>{P.say('Slow and level under the bar').cruise({v:2,y:P.bar[0]-.8,T:3,until:()=>P.p[2]<0});mav(P,175);P.say('Ease the throttle down and sink back under');mav2(P);away(P)},{tip:'Never go upside down. Small leans, lots of throttle work.'});
+add(1,'begmatty','Beginner Matty','Over the bar, then sink and reverse underneath.','bar',above({v:[0,0,-1.8]}),P=>{over(P,1.8,-.35);P.say('Lean back to brake, throttle down a little to sink. Keep the bar in view');upright(P,-1,0);away(P,1)},{tip:'Let the lean do the braking. Too much throttle and you float back over the top.'});
+add(1,'cradle','Cradle','Fly past, swing back under it like a cradle.','bar',low({v:[0,0,-3.2]}),P=>{P.say('Fly past under the bar').cruise({v:3.2,y:P.bar[0]-.8,T:3,until:()=>P.p[2]<-.3});P.say('Right stick: pull back and keep the bar in view');P.path(1.5,u=>{const t=u/1.5,q=.86,z=-.3+(u<q?-3.2*u+3.14*u*u:-3.2*q+3.14*q*q+2.2*(u-q));return[0,P.bar[0]-.8+.45*Math.sin(Math.PI*Math.min(1,t))**2,Math.min(4,z)]},{nose:0,any:1});away(P,1)},{tip:'Watch the bar, not the floor. It tells you when to level.'});
+add(1,'jumprope','Jump rope','Sideways hop over the bar.','bar',low({v:[0,0,-2]}),P=>{P.say('Come in low').cruise({v:2,y:P.bar[0]-.7,T:3,until:()=>P.p[2]<1.5});P.say('Left stick: yaw right 90°, so you slide sideways').lean({turn:-90,T:.42,tt:.36});P.say('Throttle up, roll left towards the bar');const p=[...P.p],v=[...P.v],T1=1.25;P.path(T1,u=>{const t=clamp(u/T1,0,1),e=t*t*(3-2*t);return[0,p[1]+(1.3)*Math.sin(Math.PI*t)**2*1.0-.15*e,p[2]+(-1.1-p[2])*e]},{nose:-90});P.say('Roll right to brake. Throttle down, then catch').cruise({vel:[0,-.8],nose:-90,T:.5});P.cruise({v:0,nose:-90,T:1})},{tip:'Roll is now your forward and back. Think sideways.'});
+add(1,'whiplash','Whiplash','Swing round a pole with the camera stuck to it.','pole',{p:[.75,1.4,3.2],v:[0,0,-3]},P=>{P.say('Fly past close to the pole').cruise({v:3,y:1.4,T:3,until:()=>P.p[2]<.25});P.say('Roll left hard and yaw left fast to keep looking at it. Throttle up');let a=Math.atan2(P.p[0],P.p[2]);P.nh=0;P.path(1.25,u=>[.85*Math.sin(a+3.3*u),1.4,.85*Math.cos(a+3.3*u)],{nose:(u,P)=>{const h=Math.atan2(P.p[0],P.p[2])/RADS;let e=h-P.nh;e-=360*Math.round(e/360);P.nh+=clamp(e,-.9,.9);return P.nh}});P.say('Roll level and fly out');const h=Math.atan2(-P.v[0],-P.v[2])/RADS;P.cruise({head:h,nose:P.nh,v:2.4,T:.6});P.cruise({v:0,head:h,nose:P.nh,T:1.2})},{tip:'The closer you pass, the harder you need to roll.',az:0,el:42,dist:2.8});
+add(1,'vanny','Vanny roll','Spin round, roll while going backwards, spin back.','open',mid(2.6),P=>{P.say('Level off. Left stick: full right for half a turn').cruise({v:2.6,T:.3}).lean({turn:-180,T:.46,tt:.4,k:14});P.say('Going backwards now. Throttle hop').pop(2.5);P.say('Throttle down. Right stick: full right, one roll').spin({r:360});P.say('Catch it. Left stick: full right again').cruise({head:0,nose:P.h,v:1.8,T:.25,acc:10});P.lean({turn:-180,T:.5,tt:.42,k:14});P.say('Stop').cruise({head:0,nose:P.h,v:0,T:1.2})},{tip:'Get the spin flat before you hop.',az:60});
+
+/* ===== 2. Next step ===== */
+add(2,'powerloop','Power loop','Under the bar, up, over upside down, and under again.','bar',low(),P=>{loopUp(P,150);P.say('Upside down on top: less throttle, keep pulling');carveA(P,1,235);P.say('Throttle back in as the floor comes into view');carveA(P,1,342);away(P)},{tip:'Keep pulling over the top. Most crashes come from stopping half way.'});
+add(2,'immelmann','Immelmann','Half a loop, then half a roll, and fly back.','bar',low(),P=>{loopUp(P,165);P.say('Throttle up a touch before the roll').wait(.01);P.say('Throttle down. Right stick: full right, half a roll').spin({r:180});P.h=180;P.say('Catch it, now flying back the way you came').cruise({head:180,nose:180,v:2.4,T:.8,acc:10});P.say('Stop').cruise({head:180,nose:180,v:0,T:1.1})},{tip:'Roll when the far wall is level in your view.'});
+const mattyIn=(P,vy=1.7)=>{over(P,2.1,.3);P.say('A small hop').pop(vy)};
+add(2,'matty','Matty flip','Front flip over the bar, then fly backwards underneath.','bar',above(),P=>{mattyIn(P);P.say('Throttle down. Right stick: full forward until you see the bar upside down').spin({p:175});P.say('Throttle up and keep pushing. You are pulled down and back under');carveB(P,1,22);away(P,1)},{tip:'Keep the bar in the top half of your view all the way round.'});
+add(2,'split540','540 Split S','One and a half rolls, then pull through.','barhigh',above(),P=>{over(P,1.9,.55);P.say('A big throttle hop').pop(4.6);P.say('Throttle down. Right stick: full right, one and a half rolls').spin({r:540});P.say('Right stick: pull back. Feed in throttle');carveB(P,-1,22);away(P)},{tip:'Same as a Split S with more height. Count: level, upside down, go.'});
+add(2,'sideloop','Side loop','A loop around the bar done with roll.','bar',low({v:[0,0,-3.2]}),P=>{P.say('Fly at the bar').cruise({v:3.3,y:P.bar[0]-.85,T:3,acc:9,until:()=>P.p[2]<1.5});P.say('Left stick: yaw right 90°').lean({turn:-90,T:.38,tt:.34,k:14});P.say('Roll right, away from travel. Throttle up, climb the far side');P.sarc({to:150});P.say('Upside down: less throttle, keep rolling');P.sarc({to:235});P.say('Throttle back in, pass under again');P.sarc({to:342});P.say('Roll level and stop').cruise({vel:[0,-1.6],nose:-90,T:.5}).cruise({v:0,nose:-90,T:1.1})},{tip:'It is a power loop turned on its side: roll does the job of pitch.'});
+add(2,'antimatty','Anti Matty','Back flip over the bar, then reverse under it.','barhigh',above(),P=>{over(P,1.5,.35);P.say('Throttle hop').pop(3);P.say('Throttle down. Right stick: full back, a bit more than one flip').spin({p:-378});P.say('You are leaning back: throttle up to brake, sink, and reverse');upright(P,-1,0);away(P,1)},{tip:'The extra bit of flip is what starts you moving backwards.'});
+add(2,'stallflip','Stall flip rewind','Climb to a stop, flip, and fall back the way you came.','bar',low({v:[0,0,-2.6]}),P=>{P.say('Fly in low').cruise({v:2.6,y:P.bar[0]-.8,T:3,until:()=>P.p[2]<1.9});P.say('Pull back and throttle up: climb in front of the bar').lean({p:-32,y:P.bar[0]+1.1,T:.5});P.pop(3);P.say('Throttle down as it stalls. Right stick: full forward, one flip').spin({p:360});P.say('Catch it and fly backwards, away from the bar').cruise({head:180,nose:0,v:2,T:.9,acc:11});P.say('Stop').cruise({head:180,nose:0,v:0,T:1.1})},{tip:'Flip at the very top, when nothing is moving.'});
+add(2,'mavvy','Mavvy roll','Maverick loop with a roll on top.','bar',low({v:[0,0,-2]}),P=>{P.say('Slow and level under the bar').cruise({v:2,y:P.bar[0]-.8,T:3,until:()=>P.p[2]<0});mav(P,140);P.say('Throttle hop').pop(3);P.say('Throttle down. Right stick: full right, one roll').spin({r:360});P.say('Catch it, sink and go back under');upright(P,1,0);away(P)},{tip:'Hop before the top, so the roll happens over the bar.'});
+add(2,'mavvel','Mavvelmann','Maverick up, flick over, roll out.','bar',low({v:[0,0,-2]}),P=>{P.say('Slow and level under the bar').cruise({v:2,y:P.bar[0]-.8,T:3,until:()=>P.p[2]<0});mav(P,140);P.say('Throttle hop').pop(3.2);P.say('Throttle down. Right stick: full forward, half a flip').spin({p:180});P.say('Right stick: full right, half a roll').spin({r:180});P.h=180;P.say('Catch it, now facing the way you move').cruise({head:180,nose:180,v:2.2,T:.9,acc:10});P.say('Stop').cruise({head:180,nose:180,v:0,T:1})},{tip:'Two separate flicks. Do not blend them.'});
+add(2,'rolltap','Roll tap','Touch the wall in the middle of a roll.','wall',{p:[-.1,2.1,3.6],v:[0,0,-2.6]},P=>{P.say('Fly beside the wall, drifting slightly towards it').cruise({vel:[.6,-2.6],y:2.1,nose:0,T:3,until:()=>P.p[0]>.2});P.say('Throttle hop').pop(3);P.say('Throttle down. Right stick: full right, towards the wall').spin({r:360});P.say('The belly brushes the wall, then catch it').cruise({vel:[-1,-1.8],nose:0,T:.9,acc:11});P.say('Stop').cruise({v:0,nose:0,T:1})},{tip:'The wall pushes back, so lean away as you level.',az:-50,big:1.3,dist:2.2});
+add(2,'eject','Eject roll','Climb in front of it, nose down, roll in the dive.','barhigh',low({v:[0,0,-2.4]}),P=>{P.say('Fly in').cruise({v:2.4,y:P.bar[0]-.4,T:3,until:()=>P.p[2]<1.1});P.say('Lean back and throttle up to climb').lean({p:-30,y:P.bar[0]+2,T:.3});P.pop(4.6);P.say('Throttle down. Right stick: full forward, nose down').spin({p:86});P.say('Right stick: full right, one roll in the dive').spin({r:360});P.say('Right stick: pull out').arcout({R:1.8,nose:0,y:1.2});P.say('Fly out under the bar').cruise({head:0,nose:0,v:2.4,y:1.2,T:.5}).cruise({v:0,T:1.2})},{tip:'Get high. The roll and the pull-out both cost height.'});
+
+/* ===== 3. Intermediate ===== */
+add(3,'rubik',"Rubik's Cube",'Half flip, full roll, half flip.','open',mid(1.6,{p:[0,3.2,3]}),P=>{P.say('A long throttle punch').cruise({v:1.6,T:.3}).pop(6.1);P.say('Throttle down. Right stick: full forward, half a flip').spin({p:180});P.say('Right stick: full right, one roll').spin({r:360});P.say('Right stick: full forward, the other half').spin({p:180});settle(P)},{tip:'Three clean moves. Centre the stick between them.',az:70});
+add(3,'cubik',"Cubik's Rube",'Half roll, full flip, half roll.','open',mid(1.6,{p:[0,3.2,3]}),P=>{P.say('A long throttle punch').cruise({v:1.6,T:.3}).pop(6.1);P.say('Throttle down. Right stick: full right, half a roll').spin({r:180});P.say('Right stick: full forward, one flip').spin({p:360});P.say('Right stick: full right, the other half').spin({r:180});settle(P)},{tip:'The mirror image of the Rubik’s Cube.',az:70});
+const climbOver=(P,by=0,vy=3)=>{loopUp(P,58);P.say('Keep the throttle up to climb higher than the bar').toss(vy,1.15)};
+add(3,'powerflip','Power flip','Power loop with an extra back flip on top.','barhigh',low(),P=>{climbOver(P,0,5.4);P.say('Throttle down. Right stick: full back, one extra flip').tipTo(540);P.say('Throttle in, finish the loop');carveA(P,1,342);away(P)},{tip:'Aim for a taller loop than usual.'});
+add(3,'revpowerflip','Reversed power flip','Power loop with a front flip on top.','barhigh',low(),P=>{climbOver(P,0,5.5);P.say('Throttle down. Right stick: back to inverted').tipTo(180);P.say('Right stick: full forward, one front flip').spin({p:360});P.say('Pull back again and finish the loop');carveA(P,1,342);away(P)},{tip:'The stick goes back, forward, then back again.'});
+add(3,'powerswap','Power swap','Half a loop, half a roll looking at the sky, then reverse under.','barhigh',low(),P=>{climbOver(P,0,4.6);P.tipTo(100);P.say('Nose up. Throttle down, right stick: full right, half a roll').spin({r:180});P.say('Right stick: forward. Throttle up to fly backwards under the bar');carveA(P,-1,342);away(P,1)},{tip:'Roll while you can only see ceiling.'});
+add(3,'immelloop','Immelloop','Immelmann on top, then a Beginner Matty back.','barhigh',low(),P=>{climbOver(P,0,4.6);P.say('Throttle down. Right stick: back to finish the half loop').tipTo(180);P.say('Right stick: full right, half a roll').spin({r:180});P.say('Upright. Brake, sink, and reverse under the bar');upright(P,1,180);away(P,1)},{tip:'Get fully level before you start to sink.'});
+add(3,'powermatty','Power Matty','One and a half front flips, then reverse under.','barhigh',above(),P=>{over(P,1.8,.5);P.say('A big throttle hop').pop(4.6);P.say('Throttle down. Right stick: full forward, one and a half flips').spin({p:535});P.say('Throttle up and keep pushing');carveB(P,1,22);away(P,1)},{tip:'Count: level once, then upside down, then throttle.'});
+add(3,'halfmatty','Half Matty','Stop before the bar, roll over, and reverse under it.','bar',above({v:[0,0,-1.6]}),P=>{P.say('Slow down in front of the bar').cruise({v:1.6,y:P.bar[0]+.6,T:3,until:()=>P.p[2]<1.5}).cruise({v:.3,T:.5,acc:9});P.say('Hop').pop(1.9);P.say('Throttle down. Right stick: full right, half a roll').spin({r:180});P.say('Hang for a moment upside down').wait(.06);P.say('Right stick: forward. Throttle up as the nose rises');carveA(P,-1,342);away(P,1)},{tip:'The short hang is what lets you drop in front of the bar.'});
+add(3,'twister','Matty twister','Nose down, roll, then straight into a Matty.','barhigh',above(),P=>{over(P,1.9,.55);P.say('A big throttle hop').pop(4.8);P.say('Throttle down. Right stick: forward, nose down').spin({p:60});P.say('Right stick: full right, one roll').spin({r:360});P.say('Right stick: full forward into the flip').spin({p:115});P.say('Throttle up, reverse under the bar');carveB(P,1,22);away(P,1)},{tip:'Keep everything flowing forward. No pause after the roll.'});
+add(3,'splitback','Splitback','Half a roll, a back flip, then pull through.','barhigh',above(),P=>{over(P,1.9,.5);P.say('A big throttle hop').pop(4.7);P.say('Throttle down. Right stick: full right, half a roll').spin({r:180});P.say('Right stick: full back, one flip').spin({p:-360});P.say('Keep pulling. Feed in throttle');carveB(P,-1,22);away(P)},{tip:'The flip and the pull are the same stick direction, so just hold on.'});
+add(3,'splityaw','Split yaw','Split S with a half spin on the way down.','barhigh',above(),P=>{over(P,2,.3);P.say('Hop').pop(3.6);P.say('Throttle down. Right stick: full right, half a roll').spin({r:180});P.say('Pull back until the nose points down').spin({p:-50});P.say('Left stick: full right, half a spin').spin({y:180});P.say('Now push forward and throttle up, backwards under the bar');carveB(P,1,22);away(P,1)},{tip:'Spin while the nose is straight down, then it stays tidy.'});
+add(3,'doubledutch','Double Dutch','Jump rope with a roll the other way at the top.','bar',low({v:[0,0,-2]}),P=>{P.say('Come in low').cruise({v:2,y:P.bar[0]-.7,T:3,until:()=>P.p[2]<2.3});P.say('Left stick: yaw right 90°').lean({turn:-90,T:.42,tt:.36});P.say('Throttle up hard, slight roll left').lean({r:-14,y:P.bar[0]+1,T:.25,ease:.08});P.pop(4.6);P.say('Throttle down. Right stick: full right, one roll').spin({r:360});P.say('Catch it on the far side').cruise({vel:[0,-.9],nose:-90,T:.7,acc:10});P.say('Stop').cruise({v:0,nose:-90,T:1})},{tip:'Roll against the direction you are travelling.'});
+add(3,'revwall','Reverse wall ride','Ride the wall flying backwards.','wall',{p:[-.55,2.2,4],v:[0,0,-3.4]},P=>{P.say('Fly at the wall at a shallow angle').cruise({vel:[1,-3.5],y:2.2,nose:0,T:3,until:()=>P.p[0]>-.02});P.say('Level. Left stick: full left, half a spin').lean({turn:180,T:.42,tt:.37,k:14});P.say('You are going backwards. Hop').pop(2.3);P.say('Right stick: full right, belly to the wall. Throttle down').spin({r:88});P.say('Ride the wall backwards').wait(.34,0);P.say('Right stick: left, back to level. Throttle up').spin({r:-86});P.h=180;P.cruise({vel:[-1,-2.2],nose:180,T:.8,acc:12});P.say('Stop').cruise({v:0,nose:180,T:1})},{tip:'Spin early. You want to be settled backwards before you touch.',az:-50,big:1.3,dist:2.4});
+add(3,'revknife','Reverse knife edge','Backwards and on your side through the gap.','gap',{p:[0,1.85,3.6],v:[0,0,-3.3]},P=>{P.say('Line up with the gap').cruise({v:3.5,y:1.8,x:0,T:3,until:()=>P.p[2]<2.15});P.say('Left stick: full right, half a spin').lean({turn:-180,T:.4,tt:.37,k:14});P.say('Going backwards. Small hop').pop(1.1);P.say('Throttle down. Right stick: full right, quarter roll').spin({r:90});P.say('Coast through backwards').wait(.35,0,{until:()=>P.p[2]<-.16});P.say('Right stick: full left, level').spin({r:-90});P.h=180;P.say('Catch it').cruise({head:0,nose:180,v:1.8,T:.8,acc:10}).cruise({head:0,nose:180,v:0,T:1})},{tip:'Line up perfectly before the spin. You cannot steer after it.',az:48});
+add(3,'ceiltap','Ceiling tap','Touch the ceiling with the belly.','ceiling',{p:[0,1.2,1.4],v:[0,0,-1]},P=>{P.say('Under the panel').cruise({v:1,y:1.1,T:3,until:()=>P.p[2]<.5});P.say('Throttle up hard').pop(3.95);P.say('Throttle down. Right stick: full back, half a flip').spin({p:-180});P.say('The belly touches').wait(.3,0,{until:()=>P.v[1]<=0||P.p[1]>2.58});P.say('Right stick: full forward, back to level').spin({p:180});settle(P,'Throttle up hard to catch the fall')},{tip:'Cut the throttle early. Momentum does the last part.',az:64,el:3,big:1.3,dist:2.4});
+add(3,'trippy','Trippy spin','Circle the pole while tilted over, pole always at the top of your view.','pole',{p:[1,1.5,3],v:[0,0,-2.2]},P=>{P.say('Come in beside the pole').cruise({v:2.4,T:3,until:()=>P.p[2]<-.15});P.say('Pull back and punch the throttle. Roll right and yaw left together, pole at the top of your view');P.trip({turns:2.6});P.say('Roll back level and catch it');const h=Math.atan2(-P.v[0],-P.v[2])/RADS;P.cruise({head:h,nose:P.h,v:1.2,T:.7,acc:12}).cruise({v:0,head:h,T:1.2})},{tip:'Roll and yaw work against each other. Practise orbits tighter and tighter first.',az:20,el:35,dist:3});
+
+/* ===== 4. Advanced ===== */
+add(4,'invyaw','Inverted yaw spin','Upside down, spin, and roll out.','open',mid(1.4,{p:[0,3.4,3]}),P=>{P.say('A long throttle punch').cruise({v:1.4,T:.3}).pop(6.6);P.say('Throttle down. Right stick: full right, half a roll').spin({r:180});P.say('Left stick: full right, one full spin').spin({y:360});P.say('Right stick: full right, the other half').spin({r:180});settle(P)},{tip:'Yaw is your slowest turn, so this needs the most height.',az:60});
+add(4,'powerroll','Power roll','Power loop with a roll on top.','barhigh',low(),P=>{climbOver(P,0,5.5);P.say('Throttle down. Right stick: back to inverted').tipTo(180);P.say('Right stick: full right, one roll').spin({r:360});P.say('Keep pulling, throttle in, finish the loop');carveA(P,1,342);away(P)},{tip:'Start the roll just before the very top.'});
+add(4,'powerswitch','Power switch','Loop up, stop on top, then go back the other way as a Matty.','bar',low(),P=>{loopUp(P,150,{v:a=>3.7-a*.012});P.say('Throttle down and let it stall on top').wait(.08);P.say('Right stick: forward to rewind, then throttle up');carveB(P,1,22,{v:3.2});away(P,1)},{tip:'Let it almost stop before you go back.'});
+add(4,'mattyroll','Matty roll','Three quarters of a flip, a roll facing the sky, then under.','barhigh',above(),P=>{over(P,2.1,.4);P.say('A big throttle hop').pop(5.4);P.say('Throttle down. Right stick: full forward until you see the sky').spin({p:265});P.say('Right stick: full right, one roll').spin({r:360});P.say('Throttle up, forward to level, backwards under the bar');carveB(P,1,22);away(P,1)},{tip:'You fall tail first here. Trust the count.'});
+add(4,'matty360','Matty 360','A Matty flip with a full yaw spin in it.','barhigh',above(),P=>{over(P,2.1,.45);P.say('A big throttle hop').pop(5);P.say('Throttle down. Right stick: full forward, half a flip').spin({p:180});P.say('Left stick: full right, one full spin').spin({y:360});P.say('Throttle up and keep pushing, backwards under the bar');carveB(P,1,22);away(P,1)},{tip:'Also called a Helter Skelter.'});
+add(4,'half540','540 Half Matty','One and a half rolls in front of the bar, then reverse under.','barhigh',above({v:[0,0,-1.6]}),P=>{P.say('Slow down in front of the bar').cruise({v:1.6,y:P.bar[0]+.6,T:3,until:()=>P.p[2]<1.5}).cruise({v:.25,T:.5,acc:9});P.say('A big throttle hop').pop(4.6);P.say('Throttle down. Right stick: full right, one and a half rolls').spin({r:540});P.say('Right stick: forward. Throttle up as the nose rises');carveA(P,-1,342);away(P,1)},{tip:'A Half Matty with a full extra roll.'});
+add(4,'halfmavvy','Half Mavvy','Maverick up, half a roll, reverse under.','bar',low({v:[0,0,-2]}),P=>{P.say('Slow and level under the bar').cruise({v:2,y:P.bar[0]-.8,T:3,until:()=>P.p[2]<0});mav(P,140);P.say('Throttle hop').pop(2.4);P.say('Throttle down. Right stick: full right, half a roll').spin({r:180});P.say('Right stick: forward. Throttle up as the nose rises');carveA(P,-1,342);away(P,1)},{tip:'It links two moves you already know.'});
+add(4,'immelmatt','Immelmatt','Immelmann on top, then a full Matty back.','barhigh',low(),P=>{climbOver(P,0,5.7);P.say('Throttle down. Right stick: back to inverted').tipTo(180);P.say('Right stick: full right, half a roll').spin({r:180});P.say('Right stick: full forward, half a flip').spin({p:180});P.say('Throttle up and keep pushing, backwards under the bar');carveA(P,-1,342);away(P,1)},{tip:'Go high: there are two full turns before the catch.'});
+add(4,'mavani','Mavani','Maverick, flick over, spin, and reverse under.','barhigh',low({v:[0,0,-2]}),P=>{P.say('Slow and level under the bar').cruise({v:2,y:P.bar[0]-.8,T:3,until:()=>P.p[2]<0});mav(P,140);P.say('Throttle hop').pop(4.2);P.say('Throttle down. Right stick: full forward, half a flip').spin({p:180});P.say('Left stick: full right, half a spin').spin({y:180});P.say('Throttle up and keep pushing, backwards under the bar');carveA(P,-1,342);away(P,1)},{tip:'Finish the flip completely before you touch yaw.'});
+add(4,'ninja','Ninja star','Spin like a star through the gap.','gaphigh',{p:[0,4,4.4],v:[0,0,-3]},P=>{P.say('Line up with the gap').cruise({v:3.6,y:4,x:-.055,T:3,until:()=>P.p[2]<2.45});P.say('Throttle hop').pop(4.3).wait(.07);P.say('Throttle down. Right stick: full right, quarter roll').spin({r:90});P.say('Left stick: full right, one full spin through the gap').spin({y:360});P.say('Right stick: full left, level').spin({r:-90});settle(P)},{tip:'Start the spin before the gap so the middle of it is inside.',az:48});
+
+/* ===== 5. Master ===== */
+add(5,'barani','Barani','Loop up, half spin upside down, Matty out.','barhigh',low(),P=>{climbOver(P,0,3.8);P.say('Throttle down. Right stick: back until the far wall is in view').tipTo(180);P.say('Left stick: full right, exactly half a spin').spin({y:180});P.say('Throttle up and push forward, backwards under the bar');carveA(P,-1,342);away(P,1)},{tip:'The spin must be flat and exact. Half a spin is over in under half a second.'});
+add(5,'inv360loop','Inverted 360 power loop','Power loop with a full yaw spin on top.','barhigh',low(),P=>{climbOver(P,0,6.2);P.say('Throttle down. Right stick: back to inverted').tipTo(180);P.say('Left stick: full right, one full spin').spin({y:360});P.say('Keep pulling, throttle in, finish the loop');carveA(P,1,342);away(P)},{tip:'Needs a taller loop than any other on this list so far.'});
+add(5,'donkey','Donkey loop','Maverick, flick over, full spin, finish the loop.','barhigh',low({v:[0,0,-2]}),P=>{P.say('Slow and level under the bar').cruise({v:2,y:P.bar[0]-.8,T:3,until:()=>P.p[2]<0});mav(P,135);P.say('A big throttle hop').pop(6.6);P.say('Throttle down. Right stick: full forward, half a flip').spin({p:180});P.say('Left stick: full right, one full spin').spin({y:360});P.say('Right stick: pull back, throttle in');carveA(P,1,342);away(P)},{tip:'Yaw is slow. Go much higher than feels right.'});
+add(5,'rollani','Rollani','A Barani with a roll in it.','barhigh',low(),P=>{climbOver(P,0,7.6);P.say('Throttle down. Right stick: back to inverted').tipTo(180);P.say('Left stick: full right, half a spin').spin({y:180});P.say('Right stick: full right, one roll').spin({r:360});P.say('Throttle up and push forward, backwards under the bar');carveA(P,-1,342);away(P,1)},{tip:'Three separate moves in the air. Learn the Barani first.'});
+add(5,'flipani','Flipani','A Barani with a front flip in it.','barhigh',low(),P=>{climbOver(P,0,7.6);P.say('Throttle down. Right stick: back to inverted').tipTo(180);P.say('Left stick: full right, half a spin').spin({y:180});P.say('Right stick: full forward, one flip').spin({p:360});P.say('Throttle up and keep pushing, backwards under the bar');carveA(P,-1,342);away(P,1)},{tip:'After the flip, keep the stick forward: the exit goes the same way.'});
+</script>
 <script>
 /* ---------- The room ---------- */
 const BOX=[],R=(a,b,c,m=0,o={})=>{BOX.push({a,b,c,m,...o})};
@@ -199,30 +434,23 @@ R([2.12,0,-3.5],[2.5,.42,-2.5],OAK,5);
 R([-1.95,0,.95],[-1.45,.02,1.45],[.1,.3,.33]);R([-1.9,.02,1],[-1.5,.022,1.4],[1,.75,.35],9,{deco:1});
 R([-2.5,.85,-1.15],[-2.49,2.15,.85],[.7,.85,1],7);for(const z of[-1.19,-.17,.83])R([-2.5,.81,z],[-2.46,2.19,z+.04],WHITE);for(const y of[.81,2.15])R([-2.5,y,-1.19],[-2.44,y+.04,.87],WHITE);
 R([-.9,2.56,-.25],[.9,H,.25],[1,.93,.8],6);R([-1,2.56,-3.17],[1,H,-2.87],[1,.86,.66],6);
-const SOLID=BOX.filter(b=>!b.deco),CAST=SOLID.filter(b=>b.m<6||b.m>=10);
-function ray(ox,oy,oz,dx,dy,dz,max,list,out){let best=max,hit=null;
-  for(const B of list){const a=B.a,b=B.b;let t0=0,t1=best;
-    let i=1/dx,p=(a[0]-ox)*i,q=(b[0]-ox)*i;if(p>q){const s=p;p=q;q=s}if(p>t0)t0=p;if(q<t1)t1=q;if(t0>t1)continue;
-    i=1/dy;p=(a[1]-oy)*i;q=(b[1]-oy)*i;if(p>q){const s=p;p=q;q=s}if(p>t0)t0=p;if(q<t1)t1=q;if(t0>t1)continue;
-    i=1/dz;p=(a[2]-oz)*i;q=(b[2]-oz)*i;if(p>q){const s=p;p=q;q=s}if(p>t0)t0=p;if(q<t1)t1=q;if(t0>t1)continue;
-    if(!out)return 0;best=t0;hit=B}
-  if(out)out.b=hit;return best}
-const HO={};const castDown=(x,y,z,max)=>ray(x+1e-6,y,z+1e-6,1e-7,-1,1e-7,max,SOLID,HO);
+const LROOM=BOX;
 /* Course: cross each rectangle in order, in the given direction along axis ax */
 const CP=[{n:'the first gate',ax:0,d:1,c:[0,.95,1.2],h:[9,.31,.31]},{n:'under the table',ax:2,d:-1,c:[1.45,.33,-.5],h:[.55,.35,9]},{n:'out of the door',ax:2,d:-1,c:[1.45,1,-2.06],h:[.45,1.03,9]},{n:'the hall gate',ax:0,d:-1,c:[-.2,1.3,-3.02],h:[9,.31,.31]},{n:'the wall hatch',ax:2,d:1,c:[-1.5,1.45,-2.06],h:[.45,.4,9]}];
 
 /* ---------- Light is worked out once, at the start, and stored in the corners of small tiles ---------- */
-function bake(){
-  const pos=[],nor=[],col=[],lit=[],mat=[],idx=[],LO=[-2.5,0,-3.92],HI=[2.5,H,2];
+function bake(BOX,LO,HI,hall){
+  const pos=[],nor=[],col=[],lit=[],mat=[],idx=[],CAST=BOX.filter(b=>!b.deco&&(b.m<6||b.m>=10));
   const lights=[];const area=(c,u,v,n,rgb,k)=>{for(const i of[-.67,0,.67])for(const j of[-.67,0,.67])lights.push([c[0]+u[0]*i+v[0]*j,c[1]+u[1]*i+v[1]*j,c[2]+u[2]*i+v[2]*j,...n,rgb[0]*k/9,rgb[1]*k/9,rgb[2]*k/9])};
-  area([0,2.55,0],[.9,0,0],[0,0,.25],[0,-1,0],[1,.86,.68],2.5);area([0,2.55,-3.02],[1,0,0],[0,0,.15],[0,-1,0],[1,.74,.48],1.7);
-  area([-2.44,1.5,-.15],[0,.6,0],[0,0,.95],[1,0,0],[.62,.80,1],1.9);lights.push([-2.26,1.5,-1.72,0,0,0,.34,.2,.09]);
+  if(hall)for(const x of[-3,3])for(const z of[-3.6,3.6])area([x,8.95,z],[1.3,0,0],[0,0,1.3],[0,-1,0],[1,.94,.85],9);
+  else{area([0,2.55,0],[.9,0,0],[0,0,.25],[0,-1,0],[1,.86,.68],2.5);area([0,2.55,-3.02],[1,0,0],[0,0,.15],[0,-1,0],[1,.74,.48],1.7);
+  area([-2.44,1.5,-.15],[0,.6,0],[0,0,.95],[1,0,0],[.62,.80,1],1.9);lights.push([-2.26,1.5,-1.72,0,0,0,.34,.2,.09])}
   const dirs=[];for(let i=0;i<24;i++){const r=Math.sqrt((i+.5)/24),f=i*2.39996;dirs.push([r*Math.cos(f),Math.sqrt(1-r*r),r*Math.sin(f)])}
   const inside=(x,y,z)=>BOX.some(b=>x>b.a[0]&&x<b.b[0]&&y>b.a[1]&&y<b.b[1]&&z>b.a[2]&&z<b.b[2]),out={};
   for(const B of BOX)for(let ax=0;ax<3;ax++)for(const sg of[-1,1]){
     const u=(ax+1)%3,v=(ax+2)%3,w=sg<0?B.a[ax]:B.b[ax];if(w<LO[ax]-.001&&sg<0||w>HI[ax]+.001&&sg>0||(sg<0&&w<=LO[ax])||(sg>0&&w>=HI[ax]))continue;
     const u0=Math.max(B.a[u],LO[u]),u1=Math.min(B.b[u],HI[u]),v0=Math.max(B.a[v],LO[v]),v1=Math.min(B.b[v],HI[v]);if(u1<=u0||v1<=v0)continue;
-    const big=(u1-u0)*(v1-v0)>.5,st=big?.085:.12,nu=Math.max(1,Math.ceil((u1-u0)/st)),nv=Math.max(1,Math.ceil((v1-v0)/st)),base=pos.length/3,n=[0,0,0];n[ax]=sg;
+    const big=(u1-u0)*(v1-v0)>.5,st=hall?(big?.42:.16):big?.085:.12,nu=Math.max(1,Math.ceil((u1-u0)/st)),nv=Math.max(1,Math.ceil((v1-v0)/st)),base=pos.length/3,n=[0,0,0];n[ax]=sg;
     for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const p=[0,0,0];p[ax]=w;p[u]=u0+(u1-u0)*i/nu;p[v]=v0+(v1-v0)*j/nv;pos.push(...p);nor.push(...n);col.push(...B.c);mat.push(B.m);
       if(B.m==6||B.m==7){lit.push(1,1,1);continue}
       const o=[...p];o[ax]+=sg*.006;o[u]=clamp(o[u],u0+Math.min(.012,(u1-u0)/2),u1-Math.min(.012,(u1-u0)/2));o[v]=clamp(o[v],v0+Math.min(.012,(v1-v0)/2),v1-Math.min(.012,(v1-v0)/2));
@@ -237,10 +465,11 @@ function bake(){
       if(at(.5,.5)&&at(.03,.03)&&at(.97,.03)&&at(.03,.97)&&at(.97,.97))continue; // hidden only if every corner is covered
       const a=base+j*(nu+1)+i,b=a+1,d=a+nu+1,e=d+1;sg>0?idx.push(a,b,e,a,e,d):idx.push(a,e,b,a,d,e)}}
   return{pos,nor,col,lit,mat,idx}}
-
+</script>
+<script>
 /* ---------- Drawing (plain WebGL 2, no library) ---------- */
 const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
-if(!gl){$('how').textContent='This browser cannot draw 3D (WebGL 2 is missing or switched off).';$('modes').hidden=true;throw Error('no webgl2')}
+if(!gl){$('how').textContent='This browser cannot draw 3D (WebGL 2 is missing or switched off).';$('list').hidden=true;throw Error('no webgl2')}
 const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
   ['P','N','C','L','M'].forEach((n,i)=>gl.bindAttribLocation(p,i,n));gl.linkProgram(p);const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}};
 const TONE='vec3 tone(vec3 c){c*=1.15;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(.4545));}';
@@ -260,11 +489,13 @@ void main(){vec3 a=c*c;vec3 e=vec3(0);vec2 t=abs(n.y)>.5?p.xz:(abs(n.x)>.5?p.zy:
  else if(m==7.){float y=(p.y-.85)/1.3;vec3 s=mix(vec3(.95,.75,.55),vec3(.30,.55,.85),smoothstep(.1,1.,y));float r=.22+.12*h(vec2(floor(p.z*5.),1.))+.07*step(.5,h(vec2(floor(p.z*13.),2.)));if(y<r){s=vec3(.16,.22,.3);vec2 w=fract(vec2(p.z*26.,p.y*18.));if(h(floor(vec2(p.z*26.,p.y*18.)))>.7&&w.x>.3&&w.y>.3)s=vec3(1.,.75,.4);}e=s*1.25;a=vec3(0);}
  else if(m==8.){vec2 q=t*3.;float w=sin(q.x*4.+sin(q.y*5.)*1.5);a=mix(a,a.zxy*.8+.1,smoothstep(.1,.16,w));if(length(fract(q*.8)-vec2(.5,.6))<.17)a=vec3(.9,.82,.66);}
  else if(m==9.){vec2 q=p.xz-vec2(-1.7,1.2);float r=length(q);a=(r<.17&&r>.14)||(abs(q.y)<.055-.55*(q.x+.02)&&q.x>-.05&&q.x<.09&&abs(q.y)<.08)?a:vec3(.02,.09,.1);}
+ else if(m==20.){vec2 g=abs(fract(p.xz+.5)-.5),w=fwidth(p.xz);vec2 k=1.-smoothstep(vec2(.008),vec2(.008)+w*1.2,g);float r=floor(p.z/.14);a*=.8+.3*h(vec2(r,floor(p.x/1.3+h(vec2(r,3.)))));a*=.9+.2*ns(vec2(p.x*3.,p.z*50.))*(.3+.7*far);a=mix(a,vec3(.85,.78,.62),max(k.x,k.y)*.55);gl=.1;}
+ else if(m==21.){float y=p.y;float k=1.-smoothstep(.006,.006+fwidth(y)*1.3,abs(fract(y+.5)-.5));a*=1.-.28*k;}
  else if(m>=10.){float on=step(abs(m-10.-next),.1);a=mix(vec3(.5,.42,.34),vec3(.85,.10,.01),on);e=on*vec3(.62,.10,.005)*(1.+.45*sin(time*5.));}
  vec3 L=l;if(gl>0.&&n.y>.5){vec3 r=reflect(normalize(p-eye),n);float f=pow(1.-max(r.y,0.),4.);L+=gl*f*vec3(1.1,.95,.8)*.5/max(.15,dot(a,vec3(.33)));}
  if(n.y>.5){float d=length(p.xz-dp.xz),H=dp.y-p.y;if(H>0.)L*=1.-.6*exp(-H*1.6)*smoothstep(.05+H*.05,.015,d);}
  o=vec4(tone(a*L*2.1+e),1);}`);
-const bird=prog(`in vec3 P,N,C;uniform mat4 V,W;out vec3 n,c;void main(){n=mat3(W)*N;c=C;gl_Position=V*W*vec4(P,1);}`,`in vec3 n,c;out vec4 o;uniform float al;${TONE}void main(){vec3 k=normalize(n);o=vec4(tone(c*c*(.35+.9*max(dot(k,normalize(vec3(-.3,1.,.2))),0.)+.25*max(-k.y,0.))),al);}`);
+const bird=prog(`in vec3 P,N,C;uniform mat4 V,W;out vec3 n,c;void main(){n=normalize(mat3(W)*N);c=C;gl_Position=V*W*vec4(P,1);}`,`in vec3 n,c;out vec4 o;uniform float al;${TONE}void main(){vec3 k=normalize(n);o=vec4(tone(c*c*(.35+.9*max(dot(k,normalize(vec3(-.3,1.,.2))),0.)+.25*max(-k.y,0.))),al);}`);
 function mesh(d){const a=gl.createVertexArray();gl.bindVertexArray(a);[['pos',3],['nor',3],['col',3],['lit',3],['mat',1]].forEach(([k,n],i)=>{if(!d[k])return;gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d[k]),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0)});
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(d.idx),gl.STATIC_DRAW);return{a,n:d.idx.length}}
 function birdMesh(){const b={pos:[],nor:[],col:[],idx:[]},p={pos:[],nor:[],col:[],idx:[]};
@@ -278,109 +509,162 @@ function birdMesh(){const b={pos:[],nor:[],col:[],idx:[]},p={pos:[],nor:[],col:[
   bx([-.0015,-.006,-.023],[.0015,-.003,.023],[.2,.2,.22]);bx([-.006,-.014,-.027],[.006,-.006,.027],[.14,.4,.44]);bx([-.009,-.004,-.012],[.009,.009,.012],[.12,.38,.42]);bx([-.006,.009,-.011],[.006,.019,.004],[.12,.38,.42]);bx([-.004,.010,-.014],[.004,.018,-.010],[.05,.05,.06]);
   return[mesh(b),mesh(p)]}
 const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[i*4+j]+=a[k*4+j]*b[i*4+k];return o};
-const persp=(f,a)=>{const t=1/Math.tan(f/2),n=.008,F=14;return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0])};
+const persp=(f,a)=>{const t=1/Math.tan(f/2),n=.01,F=30;return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0])};
 const viewM=(e,r,u,b)=>new Float32Array([r[0],u[0],b[0],0,r[1],u[1],b[1],0,r[2],u[2],b[2],0,-(r[0]*e[0]+r[1]*e[1]+r[2]*e[2]),-(u[0]*e[0]+u[1]*e[1]+u[2]*e[2]),-(b[0]*e[0]+b[1]*e[1]+b[2]*e[2]),1]);
 const look=(e,t)=>{let b=[e[0]-t[0],e[1]-t[1],e[2]-t[2]],l=Math.hypot(...b);b=b.map(x=>x/l);const k=Math.hypot(b[0],b[2])||1,r=[b[2]/k,0,-b[0]/k],u=[b[1]*r[2]-b[2]*r[1],b[2]*r[0]-b[0]*r[2],b[0]*r[1]-b[1]*r[0]];return viewM(e,r,u,b)};
-
+const trailP=prog(`in vec3 P,N;in vec2 C;uniform mat4 V;uniform vec2 px;out float th,t;void main(){vec4 a=V*vec4(P,1),b=V*vec4(N,1);vec2 d=(b.xy/max(b.w,.01)-a.xy/max(a.w,.01))*px;d/=max(length(d),.0001);th=abs(C.x)-1.;t=C.y;gl_Position=a+vec4(vec2(-d.y,d.x)*sign(C.x)*2.6/px*a.w,-.0004*a.w,0);}`,
+`in float th,t;uniform float now;out vec4 o;void main(){vec3 c=th<.5?mix(vec3(.20,.62,.86),vec3(.98,.93,.80),th*2.):mix(vec3(.98,.93,.80),vec3(1.,.40,.08),th*2.-1.);o=vec4(c,t<=now?.95:.26);}`);
+function trailMesh(F){const v=[],n=F.length;for(let i=0;i<n;i++){const a=F[i],j=Math.min(n-1,i+1),k=j==i?i-1:i,A=F[k],B=F[j],d=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],c=1+clamp(a[7],0,1);for(const s of[-1,1])v.push(a[0],a[1],a[2],a[0]+d[0]+1e-5,a[1]+d[1],a[2]+d[2],s*c,i/100)}
+  const a=gl.createVertexArray();gl.bindVertexArray(a);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);[[0,3,0],[1,3,12],[2,2,24]].forEach(([i,c,o])=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,c,gl.FLOAT,false,32,o)});return{a,b,n:n*2}}
+</script>
+<script>
 /* ---------- Saved settings ---------- */
-const KEY='living-room-laps-1';let best={};
+const KEY='living-room-laps-1';let best={};DEF.vol=25;T.vol=25;DEF.zoom=1;T.zoom=1;T.mode=2;
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in DEF)if(typeof s.T?.[k]==typeof DEF[k])T[k]=s.T[k];best=s.best||{};var GMAP=s.map}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({T,best,map:GMAP}))}catch{}};
 
-/* ---------- Game state ---------- */
-const START=[-1.7,.042,1.2],SYAW=-Math.PI/2; // facing +x
-let D=newDrone(START,SYAW),playing=false,paused=false,fpv=true,next=0,lapT=0,lapOn=false,cam=null,ctl={t:0,y:0,p:0,r:0};
-let sayT=0;const say=(t,s=1.4)=>{$('say').textContent=t;$('say').classList.add('on');sayT=s};
+/* ---------- Places to fly ---------- */
+const PLACES={};
+function place(id){if(PLACES[id])return PLACES[id];const home=id=='home',box=home?LROOM:[...HALL,...SCENES[id]],solid=box.filter(b=>!b.deco);
+  return PLACES[id]={id,solid,cast:makeCast(solid),laps:home,start:home?[-1.7,.042,1.2]:[id=='pole'||id=='poles'?1:0,.021,id=='ceiling'?1:3.6],yaw:home?-Math.PI/2:0,lim:home?[-2.6,-.1,-4.1,2.6,2.7,2.1]:[-6.1,-.1,-7.1,6.1,9.1,7.1],mesh:mesh(home?bake(box,[-2.5,0,-3.92],[2.5,H,2]):bake(box,[-6,0,-7],[6,9,7],1))}}
+let W=null,MODE='menu',paused=false,fpv=true;
+
+/* ---------- Your own flying ---------- */
+let D=newDrone([0,1,0],0),next=0,lapT=0,lapOn=false,cam=null,ctl={t:0,y:0,p:0,r:0},sayT=0;
+const say=(t,s=1.4)=>{$('say').textContent=t;$('say').classList.add('on');sayT=s};
 function showBest(){const b=best[T.mode];$('tbest').textContent=b?'Best '+b.toFixed(2):'No lap yet';$('tnext').textContent='Next: '+CP[next].n}
-function restart(){D=newDrone(START,SYAW);next=0;lapT=0;lapOn=false;thr=T.mode==0?.5:0;cam=null;$('tnow').textContent='0.00';showBest()}
-function begin(m){T.mode=m;$('mode').value=m;save();playing=true;paused=false;$('start').hidden=true;$('hud').hidden=false;restart();say(m==0?'Push the left stick up to take off':'Raise the throttle slowly',2.6);sound()}
-function upright(){const f=rot(D.q,0,0,-1),h=castDown(D.p[0],D.p[1]+.02,D.p[2],3),y=D.p[1]+.02-h+.021;D=newDrone([D.p[0],y,D.p[2]],Math.atan2(-f[0],-f[2]));if(T.mode!=0)thr=0;say('Turned over')}
+function restart(){D=newDrone(W.start,W.yaw);next=0;lapT=0;lapOn=false;thr=T.mode==0?.5:0;armed=false;tMin=1;tMax=0;tRest=0;cam=null;$('tnow').textContent='0.00';$('times').hidden=!W.laps;showBest()}
+function startFly(id){W=place(id);show('fly');restart();say(T.mode==0?'Push the left stick up to take off':'Raise the throttle slowly',2.6);sound()}
+function turnOver(){const f=rot(D.q,0,0,-1),h=W.cast(D.p[0],D.p[1]+.02,D.p[2],9),y=D.p[1]+.02-h+.021;D=newDrone([D.p[0],y,D.p[2]],Math.atan2(-f[0],-f[2]));if(T.mode!=0)thr=0;say('Turned over')}
 function course(a,b){const c=CP[next],i=c.ax,x=a[i]-c.c[i],y=b[i]-c.c[i];if(x*c.d>0||y*c.d<=0)return;
   for(let k=0;k<3;k++)if(k!=i&&Math.abs(b[k]-c.c[k])>c.h[k])return;
   if(next==0){if(lapOn){const old=best[T.mode];if(!old||lapT<old){best[T.mode]=lapT;save();say('New best '+lapT.toFixed(2),2)}else say('Lap '+lapT.toFixed(2),2)}lapOn=true;lapT=0}
   next=(next+1)%CP.length;showBest();beep()}
-function simulate(){const o=[...D.p];stepDrone(D,ctl,SOLID,castDown);if(lapOn)lapT+=DT;course(o,D.p);
-  if(D.hit>.6)thud(D.hit);if(D.hit>6&&D.dead<=0){D.dead=1.1;say('Crashed',1)}D.hit=0;
-  const U=rot(D.q,0,1,0);
-  if(D.dead>0){D.dead-=DT;if(D.dead<=0)upright()}
-  else{D.flip=U[1]<.3&&Math.hypot(...D.v)<.25&&D.touch?D.flip+DT:Math.max(0,D.flip-DT*3);if(D.flip>.8)upright()}
-  if(!(Math.abs(D.p[0])<2.6&&D.p[1]>-.1&&D.p[1]<2.7&&D.p[2]>-4.1&&D.p[2]<2.1))restart()}
+function simulate(){const o=[...D.p];stepDrone(D,ctl,W.solid,W.cast);if(W.laps){if(lapOn)lapT+=DT;course(o,D.p)}
+  if(D.hit>.6)thud(D.hit);if(D.hit>6&&D.dead<=0){D.dead=1.1;say('Crashed',1)}D.hit=0;const U=rot(D.q,0,1,0);
+  if(D.dead>0){D.dead-=DT;if(D.dead<=0)turnOver()}
+  else{D.flip=U[1]<.3&&Math.hypot(...D.v)<.25&&D.touch?D.flip+DT:Math.max(0,D.flip-DT*3);if(D.flip>.8)turnOver()}
+  const l=W.lim;for(let i=0;i<3;i++)if(!(D.p[i]>l[i]&&D.p[i]<l[i+3])){restart();break}}
+
+/* ---------- Demo: fly the move once in the model, keep every moment, then play it at any speed ---------- */
+let M=null,tp=0,play=true,speed=.5,endWait=0,inside=false,az=78,el=14,dist=3.4,TM=null,scrub=false;
+function startDemo(i){const t=TR[i],st=t.start;W=place(t.scene);const P=new Pilot({...DEF,mode:2},W.solid,st);t.fly(P);
+  const F=P.F,caps=P.caps.filter((c,k)=>!P.caps[k+1]||P.caps[k+1][0]-c[0]>.03),end=(F.length-1)/100;M={i,t,F,caps,end};
+  const C=M.C=F.map((_,k)=>{const s=[0,0,0];let n=0;for(let j=Math.max(0,k-40);j<=Math.min(F.length-1,k+40);j+=8){n++;for(let a=0;a<3;a++)s[a]+=F[j][a]}return s.map(x=>x/n)});const bar=st.bar||(t.scene=='bar'?[BY,0]:null);
+  if(bar)for(const c of C){const k=.3*Math.exp(-((c[2]-bar[1])**2)/4-((c[1]-bar[0])**2)/2);c[1]+=(bar[0]-c[1])*k;c[2]+=(bar[1]-c[2])*k;}
+  if(TM){gl.deleteVertexArray(TM.a);gl.deleteBuffer(TM.b)}TM=trailMesh(F);az=t.az??58;el=t.el??15;dist=t.dist||2.6;tp=0;play=true;endWait=0;inside=false;
+  $('dname').textContent=(i+1)+'. '+t.name;$('tip').textContent=t.tip||'';show('demo');drawTL();sound()}
+function at(t){const F=M.F,x=clamp(t*100,0,F.length-1),i=Math.min(F.length-2,Math.floor(x)),k=x-i,a=F[i],b=F[i+1],o=a.map((v,j)=>v+(b[j]-v)*k);let d=0;for(let j=3;j<7;j++)d+=a[j]*b[j];if(d<0)for(let j=3;j<7;j++)o[j]=a[j]-(b[j]+a[j])*k;const l=Math.hypot(o[3],o[4],o[5],o[6]);for(let j=3;j<7;j++)o[j]/=l;return o}
+const stepAt=t=>{let k=0;M.caps.forEach((c,i)=>{if(c[0]<=t+.001)k=i});return k};
+const word=(v,a,b)=>Math.abs(v)<.06?'':(Math.abs(v)>.85?'full ':Math.abs(v)<.3?'a little ':'')+(v>0?a:b);
+function gimbal(n,t,o){const g=$('gc'+n).getContext('2d'),R=98,c=120,F=M.F,X=f=>n?[c+f[10]*R,c-f[9]*R]:[c+f[8]*R,c-(f[7]*2-1)*R];g.clearRect(0,0,240,240);
+  g.lineWidth=3;g.strokeStyle='#fff6ea66';g.strokeRect(c-R-6,c-R-6,2*R+12,2*R+12);g.beginPath();g.moveTo(c,c-R);g.lineTo(c,c+R);g.moveTo(c-R,c);g.lineTo(c+R,c);g.lineWidth=2;g.strokeStyle='#fff6ea33';g.stroke();
+  const i=Math.round(t*100);g.lineCap=g.lineJoin='round';const ln=(a,b,w,s)=>{g.beginPath();for(let k=Math.max(0,a);k<=Math.min(F.length-1,b);k+=2){const p=X(F[k]);k==Math.max(0,a)?g.moveTo(...p):g.lineTo(...p)}g.lineWidth=w;g.strokeStyle=s;g.stroke()};
+  ln(i,i+30,4,'#fff6ea88');ln(i-35,i,9,'#ff7a2fbb');const p=X(o);if(!n){g.fillStyle='#ff7a2f33';g.fillRect(c-R-6,p[1],2*R+12,c+R+6-p[1])}
+  g.beginPath();g.arc(...p,21,0,7);g.fillStyle='#fff6ea';g.fill();g.lineWidth=4;g.strokeStyle='#ff7a2f';g.stroke();
+  const s=n?[word(o[9],'forward','back'),word(o[10],'right','left')].filter(Boolean):[word(o[8],'right','left')].filter(Boolean);$('gt'+n).textContent=n?(s.length>1?s.map(x=>x.replace('a little ','')).join(', '):s[0]||'centre'):Math.round(o[7]*100)+'%'+(s[0]?', '+s[0].replace('a little ',''):' throttle')}
+function drawTL(){if(!M)return;const c=$('tl'),r=Math.min(2,devicePixelRatio||1),w=c.clientWidth*r,h=c.clientHeight*r;if(!w)return;if(c.width!=w|0||c.height!=h|0){c.width=w;c.height=h}const g=c.getContext('2d'),F=M.F,n=F.length,x=t=>t/M.end*w;g.fillStyle='#0a2529';g.fillRect(0,0,w,h);
+  g.beginPath();g.moveTo(0,h);for(let i=0;i<n;i+=2)g.lineTo(i/(n-1)*w,h-F[i][7]*(h-4*r));g.lineTo(w,h);g.closePath();g.fillStyle='#4d8d96';g.fill();g.save();g.clip();g.fillStyle='#ff7a2f';g.fillRect(0,0,x(tp),h);g.restore();
+  g.fillStyle='#fff6ea99';for(const q of M.caps)g.fillRect(x(q[0])-r/2,0,r,h);g.fillStyle='#fff6ea';g.fillRect(x(tp)-1.5*r,0,3*r,h);g.font=`600 ${12*r}px "Saira Semi Condensed",sans-serif`;g.fillText('Throttle',6*r,14*r)}
+let lastStep=-1;
+function demoTick(dt){if(play&&!scrub){if(tp>=M.end){endWait+=dt;if(endWait>1){tp=0;endWait=0}}else tp=Math.min(M.end,tp+dt*speed)}
+  const o=at(tp),k=stepAt(tp);D.p=o.slice(0,3);D.q=o.slice(3,7);D.n=o[11];if(k+'/'+M.i!=lastStep){lastStep=k+'/'+M.i;$('captx').textContent=(k+1)+' of '+M.caps.length+': '+M.caps[k][1];$('tip').hidden=k>0}
+  gimbal(0,tp,o);gimbal(1,tp,o);drawTL();$('play').textContent=play?'Pause':'Play'}
+const go=(d)=>{const k=stepAt(tp),c=M.caps,j=d<0?(tp-c[k][0]>.12*Math.max(speed,.3)?k:Math.max(0,k-1)):k+1;tp=j>=c.length?M.end:c[j][0];endWait=0};
+const setSpeed=s=>{speed=s;document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==s))};setSpeed(.5);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{setSpeed(+b.dataset.s);play=true;if(tp>=M.end)tp=0;sound()});
+$('play').onclick=()=>{play=!play;if(play&&tp>=M.end)tp=0;sound()};$('sprev').onclick=()=>go(-1);$('snext').onclick=()=>go(1);
+{const c=$('tl'),f=e=>{const r=c.getBoundingClientRect();tp=clamp((e.clientX-r.left)/r.width,0,1)*M.end;endWait=0};c.onpointerdown=e=>{scrub=true;try{c.setPointerCapture(e.pointerId)}catch{}f(e)};c.onpointermove=e=>{if(scrub)f(e)};c.onpointerup=c.onpointercancel=()=>{scrub=false};c.onkeydown=e=>{const d=e.key=='ArrowRight'?.05:e.key=='ArrowLeft'?-.05:0;if(d){tp=clamp(tp+d,0,M.end);play=false;e.stopPropagation()}}}
+$('dcam').onclick=()=>{const o=$('cams').hidden;$('cams').hidden=!o;$('dcam').setAttribute('aria-expanded',o)};
+const VIEW={side:[80,12],back:[0,16],top:[0,84]};
+document.querySelectorAll('#cams button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(b.dataset.z){T.zoom=clamp(T.zoom*b.dataset.z,.25,2.5);inside=false}else if(v=='pilot')inside=!inside;else if(v=='reset'){T.zoom=1;inside=false;az=M.t.az??58;el=M.t.el??15}else{[az,el]=VIEW[v];inside=false}$('piptx').textContent=inside?'Outside view':'Pilot view';save()});
+$('pip').onclick=()=>{inside=!inside;$('piptx').textContent=inside?'Outside view':'Pilot view'};$('dback').onclick=()=>show('menu');$('dnext').onclick=()=>startDemo((M.i+1)%TR.length);$('dtry').onclick=()=>{startFly(M.t.scene)};
+
+/* ---------- Pages ---------- */
+function show(m){MODE=m;paused=false;$('menu').hidden=m!='menu';$('demo').hidden=m!='demo';$('hud').hidden=m!='fly';$('sl').hidden=$('sr').hidden=true;for(const s in tch)delete tch[s];$('piptx').textContent=inside?'Outside view':'Pilot view';last=performance.now()}
+$('list').innerHTML=LEVELS.map((n,l)=>{const a=TR.map((t,i)=>[t,i]).filter(x=>x[0].lv==l);return`<div class="lv">${n}<small>${a.length} moves</small></div><div class="grp">${a.map(([t,i])=>`<button class="tr" data-i="${i}"><i>${i+1}</i><b>${t.name}</b><span>${t.about}</span></button>`).join('')}</div>`}).join('');
+document.querySelectorAll('.tr').forEach(b=>b.onclick=()=>startDemo(+b.dataset.i));
 
 /* ---------- Controls: touch, keyboard, radio or gamepad ---------- */
-let thr=.5;const RAD=62,tch={},keys={};
+let thr=.5;const RAD=62,tch={},keys={},orb={};
 const stickAt=(side,f,x,y)=>{const e=$(side?'sr':'sl');e.hidden=false;e.style.left=f.cx+'px';e.style.top=f.cy+'px';e.classList.toggle('on',x!=null);e.firstElementChild.style.transform=`translate(${(x??f.cx)-f.cx}px,${(y??f.cy)-f.cy}px)`};
-const home=s=>({cx:s?innerWidth-Math.min(120,innerWidth*.24):Math.min(120,innerWidth*.24),cy:innerHeight-Math.min(112,innerHeight*.3)});
-const springy=()=>T.mode==0;
-$('pad').addEventListener('pointerdown',e=>{e.preventDefault();if(!playing||paused)return;const s=e.clientX>innerWidth/2?1:0;if(tch[s])return;try{$('pad').setPointerCapture(e.pointerId)}catch{}
+const home=s=>({cx:s?innerWidth-Math.min(120,innerWidth*.24):Math.min(120,innerWidth*.24),cy:innerHeight-Math.min(112,innerHeight*.3)}),springy=()=>T.mode==0;
+$('pad').addEventListener('pointerdown',e=>{e.preventDefault();try{$('pad').setPointerCapture(e.pointerId)}catch{}if(MODE=='demo'){$('cams').hidden=true;orb[e.pointerId]=[e.clientX,e.clientY];return}if(MODE!='fly'||paused)return;const s=e.clientX>innerWidth/2?1:0;if(tch[s])return;
   const t=tch[s]={id:e.pointerId,cx:e.clientX,cy:e.clientY,x:e.clientX,y:e.clientY};if(!s&&!springy())t.cy=e.clientY+(thr-.5)*2*RAD;gpOn=false});
-addEventListener('pointermove',e=>{for(const s in tch)if(tch[s]?.id==e.pointerId){tch[s].x=e.clientX;tch[s].y=e.clientY}});
-for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{for(const s in tch)if(tch[s]?.id==e.pointerId)delete tch[s]});
+addEventListener('pointermove',e=>{const o=orb[e.pointerId];if(o){const k=Object.keys(orb);if(k.length>1){const q=orb[k.find(x=>x!=e.pointerId)],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(e.clientX-q[0],e.clientY-q[1]);if(b>5)T.zoom=clamp(T.zoom*a/b,.25,2.5)}else{az-=(e.clientX-o[0])*.4;el=clamp(el+(e.clientY-o[1])*.3,-8,86)}orb[e.pointerId]=[e.clientX,e.clientY]}
+  for(const s in tch)if(tch[s]?.id==e.pointerId){tch[s].x=e.clientX;tch[s].y=e.clientY}});
+$('pad').addEventListener('wheel',e=>{if(MODE=='demo'){T.zoom=clamp(T.zoom*(1+e.deltaY*.001),.25,2.5);save()}},{passive:true});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(orb[e.pointerId])save();delete orb[e.pointerId];for(const s in tch)if(tch[s]?.id==e.pointerId)delete tch[s]});
 for(const n of['gesturestart','contextmenu','dblclick'])document.addEventListener(n,e=>e.preventDefault());
-$('pad').addEventListener('touchstart',e=>e.preventDefault(),{passive:false});$('pad').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-addEventListener('keydown',e=>{if(/SELECT|INPUT/.test(e.target.tagName))return;keys[e.code]=1;if(playing&&!paused&&/Arrow|Space/.test(e.code))e.preventDefault();if(!playing)return;if(e.code=='KeyR')restart();if(e.code=='KeyV')fpv=!fpv});
+for(const n of['touchstart','touchmove'])$('pad').addEventListener(n,e=>e.preventDefault(),{passive:false});
+addEventListener('keydown',e=>{if(/SELECT|INPUT/.test(e.target.tagName))return;if(MODE=='demo'){if(e.code=='Space'&&e.target.tagName!='BUTTON'){e.preventDefault();$('play').click()}if(e.code=='KeyC')$('dcam').click();if(e.code=='KeyV')$('pip').click();if(e.key=='+'||e.key=='=')T.zoom=clamp(T.zoom*.85,.25,2.5);if(e.key=='-')T.zoom=clamp(T.zoom/.85,.25,2.5);if(e.code=='ArrowRight')go(1);if(e.code=='ArrowLeft')go(-1);return}if(MODE!='fly')return;keys[e.code]=1;if(!paused&&/Arrow|Space/.test(e.code))e.preventDefault();if(e.code=='KeyR')restart();if(e.code=='KeyV')fpv=!fpv});
 addEventListener('keyup',e=>{delete keys[e.code]});addEventListener('blur',()=>{for(const k in keys)delete keys[k];for(const s in tch)delete tch[s]});
-let gpOn=false,gpId='',gpRef=null;
+let gpOn=false,gpId='',gpRef=null,gpT=0,armed=false,tLo=0,tMin=1,tMax=0,tRest=0;
 const gpDefault=g=>g.mapping=='standard'?{thr:[1,1],yaw:[0,0],pitch:[3,1],roll:[2,0]}:{thr:[2,0],yaw:[3,0],pitch:[1,0],roll:[0,0]};
 function pad(){let g=null;try{g=[...navigator.getGamepads()].find(x=>x&&x.axes.length>=4)}catch{}if(!g){if(gpId){gpId='';gpOn=false;gpUI(null)}return null}
-  if(g.id!=gpId){gpId=g.id;gpRef=[...g.axes];if(GMAP?.id!=gpId)GMAP={id:gpId,...gpDefault(g)};gpUI(g);$('padmsg').hidden=false;$('padmsg').textContent='Controller found: '+g.id.split(' (')[0].slice(0,40)}
-  if(!gpOn&&g.axes.some((a,i)=>Math.abs(a-gpRef[i])>.15))gpOn=true;
+  if(g.id!=gpId){gpId=g.id;gpRef=null;gpT=performance.now();armed=false;tLo=0;tMin=1;tMax=0;if(GMAP?.id!=gpId)GMAP={id:gpId,...gpDefault(g)};gpUI(g);$('padmsg').hidden=false;$('padmsg').textContent='Controller found: '+g.id.split(' (')[0].slice(0,40)}
+  if(!gpRef){if(performance.now()-gpT>600)gpRef=[...g.axes]} // the first readings can be empty, so wait before trusting them
+  else if(!gpOn&&g.axes.some((a,i)=>Math.abs(a-gpRef[i])>.15)){gpOn=true;armed=false}
   const ax=k=>{const[a,i]=GMAP[k],v=clamp(g.axes[a]||0,-1,1),d=g.mapping=='standard'?.06:.01,s=Math.abs(v)<d?0:(v-Math.sign(v)*d)/(1-d);return i?-s:s};
   return{t:(ax('thr')+1)/2,y:ax('yaw'),p:ax('pitch'),r:ax('roll')}}
 function readSticks(dt){const g=pad(),kx=(a,b)=>(keys[a]?1:0)-(keys[b]?1:0);
   if(!$('set').hidden&&g)for(const k in g){const m=$('mt-'+k);if(m)m.value=k=='t'?g.t*2-1:g[k]}
-  if(g&&gpOn){ctl=g;$('sl').hidden=$('sr').hidden=true;return}
-  const ease=x=>Math.abs(x)<.05?0:(x-Math.sign(x)*.05)/.95;let c={t:thr,y:0,p:0,r:0};
-  const L=tch[0],Rr=tch[1];
+  if(MODE!='fly')return;if(g&&gpOn){if(!armed){ // some radios never reach the very bottom: moved, then held at its lowest for a second counts as zero
+    tMin=Math.min(tMin,g.t);tMax=Math.max(tMax,g.t);tRest=tMax-tMin>.12&&g.t<tMin+.02&&g.t<.4?tRest+dt:0;if(g.t<.06){armed=true;tLo=0}else if(tRest>1){armed=true;tLo=g.t}}
+    tLo=Math.min(tLo,g.t);g.t=clamp((g.t-tLo)/(1-tLo),0,1);ctl=armed?g:{t:0,y:0,p:0,r:0};if(!armed&&!paused)say('Radio: pull the throttle right down to start',.3);$('sl').hidden=$('sr').hidden=true;return}
+  const ease=x=>Math.abs(x)<.05?0:(x-Math.sign(x)*.05)/.95;let c={t:thr,y:0,p:0,r:0};const L=tch[0],Rr=tch[1];
   if(L){const y=clamp(L.y,L.cy-RAD,L.cy+RAD),x=clamp(L.x,L.cx-RAD,L.cx+RAD);thr=.5+(L.cy-y)/(2*RAD);c.y=ease((x-L.cx)/RAD);stickAt(0,L,x,y)}
   else{if(springy())thr=.5;const h=home(0);stickAt(0,h,null,h.cy-(thr-.5)*2*RAD)}
   if(Rr){let x=(Rr.x-Rr.cx)/RAD,y=(Rr.cy-Rr.y)/RAD;x=clamp(x,-1,1);y=clamp(y,-1,1);c.r=ease(x);c.p=ease(y);stickAt(1,Rr,Rr.cx+x*RAD,Rr.cy-y*RAD)}else stickAt(1,home(1));
   const kt=kx('KeyW','KeyS');if(springy()){if(kt)thr=.5+kt*.4}else thr=clamp(thr+kt*dt*.7,0,1);
   c.t=thr;c.y=c.y||kx('KeyD','KeyA')*.6;c.p=c.p||kx('ArrowUp','ArrowDown')*.55;c.r=c.r||kx('ArrowRight','ArrowLeft')*.55;ctl=c}
 
-/* ---------- Sound, made in the browser ---------- */
-let AC,mg,o1,o2,ng;
-function sound(){if(AC){AC.resume?.();return}try{AC=new(window.AudioContext||webkitAudioContext)();mg=AC.createGain();mg.gain.value=0;mg.connect(AC.destination);const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=2600;f.connect(mg);
-  o1=AC.createOscillator();o1.type='sawtooth';o2=AC.createOscillator();o2.type='triangle';const a=AC.createGain(),b=AC.createGain();a.gain.value=.22;b.gain.value=.5;o1.connect(a).connect(f);o2.connect(b).connect(f);o1.start();o2.start();
-  const n=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=n;s.loop=true;const p=AC.createBiquadFilter();p.type='bandpass';p.frequency.value=3200;ng=AC.createGain();ng.gain.value=0;s.connect(p).connect(ng).connect(mg);s.start();AC.resume?.()}catch{AC=null}}
-function hum(){if(!AC)return;const t=AC.currentTime,n=D.n,on=playing&&!paused&&T.snd;mg.gain.setTargetAtTime(on?.05+.1*n:0,t,.03);o1.frequency.setTargetAtTime(120+620*n,t,.012);o2.frequency.setTargetAtTime(363+1865*n,t,.012);ng.gain.setTargetAtTime(.5*n,t,.03)}
-function blip(f,g,l,ty){if(!AC||!T.snd)return;const o=AC.createOscillator(),a=AC.createGain(),t=AC.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(ty=='sine'?f*1.5:40,t+l);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(a).connect(AC.destination);o.start();o.stop(t+l)}
+/* ---------- Sound: quiet, and it follows the motors. Silent when the throttle is at zero ---------- */
+let AC,mg,o1,o2,ng;const vol=()=>Math.pow(T.vol/100,1.5);
+function sound(){if(AC){AC.resume?.();return}try{AC=new(window.AudioContext||webkitAudioContext)();mg=AC.createGain();mg.gain.value=0;mg.connect(AC.destination);const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=1900;f.connect(mg);
+  o1=AC.createOscillator();o1.type='sawtooth';o2=AC.createOscillator();o2.type='triangle';const a=AC.createGain(),b=AC.createGain();a.gain.value=.2;b.gain.value=.45;o1.connect(a).connect(f);o2.connect(b).connect(f);o1.start();o2.start();
+  const n=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=n;s.loop=true;const p=AC.createBiquadFilter();p.type='bandpass';p.frequency.value=2400;ng=AC.createGain();ng.gain.value=0;s.connect(p).connect(ng).connect(mg);s.start();AC.resume?.()}catch{AC=null}}
+const loud=n=>{const e=clamp((n-.05)/.1,0,1);return .24*vol()*e*e*(3-2*e)*(.25+1.1*n)};
+function hum(){if(!AC)return;const t=AC.currentTime,n=D.n,on=MODE=='fly'?!paused:MODE=='demo'&&(play&&tp<M.end||scrub);mg.gain.setTargetAtTime(on?loud(n):0,t,.02);o1.frequency.setTargetAtTime(90+680*n,t,.012);o2.frequency.setTargetAtTime(272+2050*n,t,.012);ng.gain.setTargetAtTime(.35*n,t,.03)}
+function blip(f,g,l,ty){g*=vol()*2.5;if(!AC||g<.002)return;const o=AC.createOscillator(),a=AC.createGain(),t=AC.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(ty=='sine'?f*1.5:40,t+l);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(a).connect(AC.destination);o.start();o.stop(t+l)}
 const beep=()=>blip(660,.12,.18,'sine');let lastThud=0;const thud=v=>{const n=performance.now();if(n-lastThud>90){lastThud=n;blip(180,Math.min(.35,.06*v),.12,'triangle')}};
 
 /* ---------- Settings panel ---------- */
-const SL=[['tilt','Camera tilt',0,50,1,'°'],['centre','Turn speed near centre',20,300,5,'°/s'],['max','Full-stick flip speed',200,1100,10,'°/s'],['yaw','Full-stick yaw speed',150,1000,10,'°/s'],['tmid','Throttle at half stick',15,60,1,'%'],['tend','Throttle at full stick',40,100,1,'%'],['texpo','Throttle softness',0,90,1,'%'],['thrust','Thrust to weight',2.5,8,.05,':1'],['lin','Low-throttle punch',0,1,.02,''],['drag','Air drag',.3,2,.05,'×'],['lag','Motor delay',5,60,1,' ms']];
+const SL=[['tilt','Camera tilt',0,50,1,'°'],['centre','Turn speed near centre',20,300,5,'°/s'],['max','Full-stick flip speed',200,1100,10,'°/s'],['yaw','Full-stick yaw speed',150,1000,10,'°/s'],['tmid','Throttle at half stick',15,60,1,'%'],['tend','Throttle at full stick',40,100,1,'%'],['texpo','Throttle softness',0,90,1,'%'],['thrust','Thrust to weight',2.5,8,.05,':1'],['lin','Low-throttle punch',0,1,.02,''],['drag','Air drag',.3,2,.05,'×'],['lag','Motor delay',5,60,1,' ms']],SV=['vol','Sound volume',0,100,1,'%'];
 $('sliders').innerHTML=SL.map(([k,n,a,b,s])=>`<label class="row"><span>${n}</span><input type="range" id="s-${k}" min="${a}" max="${b}" step="${s}"><output id="o-${k}"></output></label>`).join('');
-const fill=()=>{for(const[k,,,,s,u]of SL){$('s-'+k).value=T[k];$('o-'+k).textContent=+(+T[k]).toFixed(s<.1?2:s<1?1:0)+u}$('wash').checked=T.wash;$('snd').checked=T.snd;$('mode').value=T.mode};fill();
-for(const[k]of SL)$('s-'+k).oninput=e=>{T[k]=+e.target.value;fill();save()};
-for(const k of['wash','snd'])$(k).onchange=e=>{T[k]=e.target.checked;save()};
-$('mode').onchange=e=>{T.mode=+e.target.value;save();restart()};$('bdef').onclick=()=>{T={...DEF,mode:T.mode};fill();save()};
+const fill=()=>{for(const[k,,,,s,u]of[SV,...SL]){$('s-'+k).value=T[k];$('o-'+k).textContent=+(+T[k]).toFixed(s<.1?2:s<1?1:0)+u}$('wash').checked=T.wash;$('mode').value=T.mode};fill();
+for(const[k]of[SV,...SL])$('s-'+k).oninput=e=>{T[k]=+e.target.value;fill();save()};$('wash').onchange=e=>{T.wash=e.target.checked;save()};
+$('mode').onchange=e=>{T.mode=+e.target.value;save();if(MODE=='fly')restart()};$('bdef').onclick=()=>{T={...DEF,mode:T.mode,vol:T.vol,zoom:T.zoom};fill();save()};
 function gpUI(g){$('gpmap').hidden=!g;$('gpinfo').textContent=g?'Found '+g.id.split(' (')[0].slice(0,60)+'. If a stick does the wrong thing, pick another channel or flip it.':'None found. Connect it, then move a stick.';if(!g)return;
   $('gpmap').innerHTML=[['thr','Throttle','t'],['yaw','Turn','y'],['pitch','Forward','p'],['roll','Sideways','r']].map(([k,n,c])=>`<div class="ax"><span>${n}</span><select id="ga-${k}" aria-label="${n} channel">${g.axes.map((_,i)=>`<option value="${i}">Ch ${i+1}</option>`).join('')}</select><label><input type="checkbox" id="gi-${k}"> flip</label><meter id="mt-${c}" min="-1" max="1"></meter></div>`).join('');
   for(const k of['thr','yaw','pitch','roll']){$('ga-'+k).value=GMAP[k][0];$('gi-'+k).checked=!!GMAP[k][1];$('ga-'+k).onchange=e=>{GMAP[k][0]=+e.target.value;save()};$('gi-'+k).onchange=e=>{GMAP[k][1]=e.target.checked?1:0;save()}}}
-for(const i of[0,1,2])$('m'+i).onclick=()=>begin(i);
-$('breset').onclick=()=>{restart();sound()};$('bview').onclick=()=>{fpv=!fpv;cam=null};$('bset').onclick=()=>{paused=true;fill();$('set').hidden=false};$('bclose').onclick=()=>{$('set').hidden=true;paused=false;sound()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)AC?.suspend?.();else if(playing)AC?.resume?.()});
+$('m0').onclick=()=>{M=null;startFly('home')};$('m1').onclick=()=>{M=null;startFly('open')};
+$('bexit').onclick=()=>{if(M){const i=M.i;startDemo(i)}else show('menu')};$('breset').onclick=()=>{restart();sound()};$('bview').onclick=()=>{fpv=!fpv;cam=null};
+const openSet=()=>{paused=true;fill();$('set').hidden=false};$('bset').onclick=$('mset').onclick=openSet;$('bclose').onclick=()=>{$('set').hidden=true;paused=false;sound()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)AC?.suspend?.();else if(MODE!='menu')AC?.resume?.()});
 
 /* ---------- Frame loop ---------- */
-let RM;const [BM,PM]=birdMesh();let scale=1,tried=0,wait=0,last=0,acc=0,ema=16.7,slow=0,clock=0,fps=60;
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const [BM,PM]=birdMesh();let scale=1,tried=0,wait=0,last=0,acc=0,ema=16.7,slow=0,clock=0,fps=60;
 function size(){const r=Math.min(devicePixelRatio||1,2)*scale,w=Math.round(innerWidth*r),h=Math.round(innerHeight*r);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}}
-function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;const dt=Math.min(raw,.05);clock+=dt;
-  if(raw<.2){ema+=(raw*1000-ema)*.05;fps=1000/ema;if(wait>0){if(--wait==0&&ema>tried*.93){scale=1;tried=-1}} // lower sharpness did not help, so put it back
+function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;const dt=clamp(raw,0,.05);clock+=dt;readSticks(dt);hum();if(MODE=='menu')return;
+  if(raw<.2){ema+=(raw*1000-ema)*.05;fps=1000/ema;if(wait>0){if(--wait==0&&ema>tried*.93){scale=1;tried=-1}}
     else if(tried>=0){slow=ema>19.5?slow+1:0;if(slow>60&&scale>.5){tried=ema;scale*=.72;slow=0;wait=90}}}
-  readSticks(dt);if(playing&&!paused){acc+=dt;while(acc>=DT){simulate();acc-=DT}}
-  if(playing){$('sl').style.visibility=$('sr').style.visibility=paused?'hidden':'';if(lapOn)$('tnow').textContent=lapT.toFixed(2);$('spd').textContent=Math.round(Math.hypot(...D.v)*3.6)+' km/h';if(sayT>0&&(sayT-=dt)<=0)$('say').classList.remove('on')}else $('sl').hidden=$('sr').hidden=true;
-  hum();draw()}
-function draw(){size();gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.06,.2,.23,1);gl.clear(16640);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
-  const as=cv.width/cv.height;let e,V,fov=as>1?1.42:1.7;
-  if(!playing){const a=still?.5:.5+Math.sin(clock*.12)*.45;e=[-2.05+.5*a,1.75,1.7-.3*a];V=look(e,[.9,.55,-.9+.5*a]);fov=as>1?1.15:1.45}
-  else if(fpv){const a=T.tilt*Math.PI/180*(T.mode==0?.3:1),c=Math.cos(a),s=Math.sin(a),o=rot(D.q,0,.012,-.022);e=[D.p[0]+o[0],D.p[1]+o[1],D.p[2]+o[2]];V=viewM(e,rot(D.q,1,0,0),rot(D.q,0,c,s),rot(D.q,0,-s,c))}
-  else{const f=rot(D.q,0,0,-1),l=Math.hypot(f[0],f[2])||1;let d=[-f[0]/l*.42,.17,-f[2]/l*.42];const L=Math.hypot(...d),h=ray(...D.p,d[0]/L+1e-9,d[1]/L,d[2]/L+1e-9,L+.05,SOLID,HO),k=Math.max(.12,h-.05)/L;d=d.map((x,i)=>D.p[i]+x*Math.min(1,k));
-    cam=cam?cam.map((x,i)=>x+(d[i]-x)*.14):d;e=cam;V=look(e,[D.p[0],D.p[1]+.03,D.p[2]]);fov=1.1}
-  const M=mul(persp(fov,as),V);gl.useProgram(room.p);gl.uniformMatrix4fv(room.u.V,false,M);gl.uniform1f(room.u.next,playing?next:0);gl.uniform1f(room.u.time,clock%62.83);gl.uniform3fv(room.u.eye,e);gl.uniform3fv(room.u.dp,D.p);gl.bindVertexArray(RM.a);gl.drawElements(gl.TRIANGLES,RM.n,gl.UNSIGNED_INT,0);
-  if(!playing||!fpv){const X=rot(D.q,1,0,0),Y=rot(D.q,0,1,0),Z=rot(D.q,0,0,1);gl.disable(gl.CULL_FACE);gl.useProgram(bird.p);gl.uniformMatrix4fv(bird.u.V,false,M);gl.uniformMatrix4fv(bird.u.W,false,new Float32Array([...X,0,...Y,0,...Z,0,...D.p,1]));gl.uniform1f(bird.u.al,1);gl.bindVertexArray(BM.a);gl.drawElements(gl.TRIANGLES,BM.n,gl.UNSIGNED_INT,0);
-    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(bird.u.al,.28);gl.bindVertexArray(PM.a);gl.drawElements(gl.TRIANGLES,PM.n,gl.UNSIGNED_INT,0);gl.depthMask(true);gl.disable(gl.BLEND)}}
-$('modes').style.visibility='hidden';
-requestAnimationFrame(()=>setTimeout(()=>{RM=mesh(bake());$('modes').style.visibility='';requestAnimationFrame(t=>{last=t;frame(t)})},30));
+  if(MODE=='demo')demoTick(dt);
+  else{if(!paused){acc+=dt;while(acc>=DT){simulate();acc-=DT}}$('sl').style.visibility=$('sr').style.visibility=paused?'hidden':'';if(lapOn)$('tnow').textContent=lapT.toFixed(2);$('spd').textContent=Math.round(Math.hypot(...D.v)*3.6)+' km/h';if(sayT>0&&(sayT-=dt)<=0)$('say').classList.remove('on')}
+  draw()}
+function pilotCam(tilt){const a=tilt*Math.PI/180,c=Math.cos(a),s=Math.sin(a),o=rot(D.q,0,.012,-.022),e=[D.p[0]+o[0],D.p[1]+o[1],D.p[2]+o[2]];return[e,viewM(e,rot(D.q,1,0,0),rot(D.q,0,c,s),rot(D.q,0,-s,c)),0]}
+function outCam(){const i=clamp(Math.round(tp*100),0,M.C.length-1),c=M.C[i],a=az*RADS,b=el*RADS,k=innerWidth<innerHeight?1.25:1,d=[Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a)],e=c.map((x,j)=>x+d[j]*dist*T.zoom*k);for(let j=0;j<3;j++)e[j]=clamp(e[j],[-5.8,.12,-6.8][j],[5.8,8.8,6.8][j]);return[e,look(e,c),1]}
+function chaseCam(){const f=rot(D.q,0,0,-1),l=Math.hypot(f[0],f[2])||1;let d=[-f[0]/l*.42,.17,-f[2]/l*.42];const L=Math.hypot(...d),h=ray(...D.p,d[0]/L+1e-9,d[1]/L,d[2]/L+1e-9,L+.05,W.solid,HO),k=Math.max(.12,h-.05)/L;d=d.map((x,i)=>D.p[i]+x*Math.min(1,k));cam=cam?cam.map((x,i)=>x+(d[i]-x)*.14):d;return[cam,look(cam,[D.p[0],D.p[1]+.03,D.p[2]]),1]}
+function scene([e,V,out],as,fov,big,trail,wpx){const m=mul(persp(fov,as),V);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.useProgram(room.p);gl.uniformMatrix4fv(room.u.V,false,m);gl.uniform1f(room.u.next,MODE=='demo'?1:W.laps?next:1);gl.uniform1f(room.u.time,MODE=='demo'?0:clock%62.83);gl.uniform3fv(room.u.eye,e);gl.uniform3fv(room.u.dp,D.p);gl.bindVertexArray(W.mesh.a);gl.drawElements(gl.TRIANGLES,W.mesh.n,gl.UNSIGNED_INT,0);
+  gl.disable(gl.CULL_FACE);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  if(trail){gl.enable(gl.BLEND);gl.depthMask(false);gl.useProgram(trailP.p);gl.uniformMatrix4fv(trailP.u.V,false,m);gl.uniform2f(trailP.u.px,...wpx);gl.uniform1f(trailP.u.now,tp);gl.bindVertexArray(TM.a);gl.drawArrays(gl.TRIANGLE_STRIP,0,TM.n);gl.depthMask(true);gl.disable(gl.BLEND)}
+  if(out){const s=x=>x.map(y=>y*big),X=s(rot(D.q,1,0,0)),Y=s(rot(D.q,0,1,0)),Z=s(rot(D.q,0,0,1));gl.useProgram(bird.p);gl.uniformMatrix4fv(bird.u.V,false,m);gl.uniformMatrix4fv(bird.u.W,false,new Float32Array([...X,0,...Y,0,...Z,0,...D.p,1]));gl.uniform1f(bird.u.al,1);gl.bindVertexArray(BM.a);gl.drawElements(gl.TRIANGLES,BM.n,gl.UNSIGNED_INT,0);
+    gl.enable(gl.BLEND);gl.depthMask(false);gl.uniform1f(bird.u.al,.28);gl.bindVertexArray(PM.a);gl.drawElements(gl.TRIANGLES,PM.n,gl.UNSIGNED_INT,0);gl.depthMask(true);gl.disable(gl.BLEND)}}
+function draw(){size();const w=cv.width,h=cv.height,as=w/h,fp=as>1?1.42:1.7;gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,w,h);gl.clearColor(.06,.2,.23,1);gl.clear(16640);
+  if(MODE=='fly'){scene(fpv?pilotCam(T.tilt*(T.mode==0?.3:1)):chaseCam(),as,fpv?fp:1.1,1);return}
+  const big=M.t.big||2.8,k=w/innerWidth,r=$('pip').getBoundingClientRect(),O=outCam(),F=pilotCam(DEF.tilt);scene(inside?F:O,as,inside?fp:.9,big,!inside,[w/2/k,h/2/k]);
+  const x=Math.round((r.left+2)*k),y=Math.round(h-(r.bottom-2)*k),a=Math.round((r.width-4)*k),b=Math.round((r.height-4)*k);gl.enable(gl.SCISSOR_TEST);gl.scissor(x,y,a,b);gl.viewport(x,y,a,b);gl.clear(16640);scene(inside?O:F,a/b,inside?.9:1.3,big,inside,[a/2/k,b/2/k]);gl.disable(gl.SCISSOR_TEST)}
+requestAnimationFrame(t=>{last=t;frame(t)});
 </script>
 </body>
 </html>
